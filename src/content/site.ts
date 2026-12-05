@@ -7,7 +7,7 @@ export const site = {
   nome: "Next Step",
   slogan: "Sua jornada começa aqui.",
   descricao:
-    "Mais vendas no digital, menos trabalho manual e uma equipe pronta para crescer. Gestão de tráfego, criação de sites, automação empresarial e cursos, em BH e online.",
+    "Gestão de tráfego pago e performance para empresas que querem vender com previsibilidade. Meta Ads, Google Ads, sites de alta conversão, automação comercial e marketing estratégico. Belo Horizonte, atendimento em todo o Brasil.",
 
   /**
    * [EDITAR: domínio próprio]
@@ -52,6 +52,8 @@ export const site = {
     automacao: "Olá! Vim pelo site e quero mapear as tarefas manuais da minha empresa para automatizar.",
     sites: "Olá! Vim pelo site e quero um site (ou portfólio) novo para a minha empresa.",
     especialista: "Olá! Vim pelo site da Next Step e quero falar com um especialista sobre a minha empresa.",
+    diagnostico: "Olá! Vim pelo site da Next Step e quero agendar um diagnóstico de tráfego pago para a minha empresa.",
+    trafego: "Olá! Vim pelo site e quero entender como funciona a gestão de tráfego pago da Next Step.",
   },
 } as const;
 
@@ -90,10 +92,33 @@ export const provas = [
   },
 ] as const;
 
+/**
+ * [EDITAR] Cases de campanhas (resultados reais, com autorização do cliente).
+ * Lista vazia = os cards não aparecem. Use só números que o cliente aprovou.
+ * Exemplo:
+ * { cliente: "Loja X", segmento: "E-commerce de moda", periodo: "90 dias",
+ *   metricas: [{ rotulo: "ROAS", valor: "6,2x" }, { rotulo: "CPA", valor: "R$ 18" }],
+ *   resumo: "Reestruturação das campanhas de Meta Ads e catálogo." }
+ */
+export const cases: {
+  cliente: string;
+  segmento: string;
+  periodo: string;
+  metricas: { rotulo: string; valor: string }[];
+  resumo: string;
+}[] = [];
+
+/**
+ * [EDITAR] Sites e portfólios desenvolvidos pela Next Step.
+ * Lista vazia = os cards não aparecem. A imagem vai em public/imagens (print 1600x1000 de preferência).
+ * Exemplo: { nome: "Empresa X", tipo: "Site institucional", url: "https://empresax.com.br", imagem: "/imagens/site-empresa-x.jpg" }
+ */
+export const portfolio: { nome: string; tipo: string; url?: string; imagem: string }[] = [];
+
 export const navegacao = [
-  { label: "Home", href: "/", secao: "inicio" },
-  { label: "Sobre nós", href: "/#sobre", secao: "sobre" },
+  { label: "Tráfego pago", href: "/#trafego", secao: "trafego" },
   { label: "Soluções", href: "/#solucoes", secao: "solucoes" },
-  { label: "Área de Aprendizado", href: "/#aprendizado", secao: "aprendizado" },
-  { label: "Cases", href: "/#resultados", secao: "resultados" },
+  { label: "Método", href: "/#metodo", secao: "metodo" },
+  { label: "Resultados", href: "/#resultados", secao: "resultados" },
+  { label: "Contato", href: "/#contato", secao: "contato" },
 ] as const;

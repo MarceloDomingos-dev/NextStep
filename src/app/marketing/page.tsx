@@ -43,7 +43,7 @@ export default function MarketingPage() {
           <h2 className="h-section">Isso parece com a sua empresa?</h2>
           <ul className="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-5">
             {marketing.dores.map((d, i) => (
-              <Reveal as="li" key={d} delay={i * 0.07} className="rounded-3xl border border-line bg-white p-6 text-xl leading-snug font-bold lg:p-9 lg:text-2xl">
+              <Reveal as="li" key={d} delay={i * 0.07} className="rounded-3xl border border-line bg-ink-2 p-6 text-xl leading-snug font-bold lg:p-9 lg:text-2xl">
                 {d}
               </Reveal>
             ))}

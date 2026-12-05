@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  */
 export function CourseCard({ curso, comBotao = true }: { curso: Curso; comBotao?: boolean }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-white transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-step)] hover:-translate-y-1 hover:border-ink/25 hover:shadow-[0_28px_60px_-36px_rgba(10,10,10,0.35)]">
+    <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-ink-2 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-step)] hover:-translate-y-1 hover:border-hair-2 hover:shadow-[0_28px_60px_-36px_rgba(10,10,10,0.35)]">
       {/* Faixa superior: categoria e formatos */}
       <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4 lg:px-7">
         <span className="text-xs font-bold tracking-[0.14em] text-subtle uppercase">{curso.categoria}</span>
@@ -55,7 +55,7 @@ export function CourseCard({ curso, comBotao = true }: { curso: Curso; comBotao?
 
         {comBotao && (
           <div aria-hidden="true" className="mt-auto pt-6">
-            <span className="flex items-center justify-between border-t border-line pt-5 font-semibold text-ink">
+            <span className="flex items-center justify-between border-t border-line pt-5 font-semibold text-ice">
               Ver ementa e inscrever-se
               <span className="inline-flex size-9 items-center justify-center rounded-full bg-ink text-white transition-[background-color,transform] duration-300 group-hover:translate-x-0.5 group-hover:bg-brand">
                 <ArrowRight className="size-4" />
@@ -82,7 +82,7 @@ export function InCompanyCard({ className, horizontal = false }: { className?: s
       <h3 className="relative font-display text-[1.45rem] leading-[1.1] font-extrabold tracking-[-0.02em]">
         Um programa sob medida para o seu time
       </h3>
-      <p className="relative text-base text-[#d4d4d4]">
+      <p className="relative text-base text-body">
         Qualquer curso da Área de Aprendizado, adaptado à rotina, aos números e aos desafios da sua empresa.
       </p>
       <div className={cn("relative mt-auto pt-2", horizontal && "lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:w-72 lg:pt-0")}>

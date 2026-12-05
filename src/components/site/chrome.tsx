@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { WhatsAppLink } from "@/components/site/whatsapp";
+import { site } from "@/content/site";
 import { capturarUtms } from "@/lib/utm";
 import { reenviarPendentes } from "@/lib/leads";
 import { carregarAnalytics, lerConsentimento, salvarConsentimento } from "@/lib/analytics";
@@ -54,22 +55,23 @@ export function MobileCta() {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md transition-transform duration-300 ease-[var(--ease-step)] lg:hidden",
+        "fixed inset-x-0 bottom-0 z-30 border-t border-hair bg-ink-0/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md transition-transform duration-300 ease-[var(--ease-step)] lg:hidden",
         visivel ? "translate-y-0" : "translate-y-full",
       )}
       aria-hidden={!visivel}
       inert={!visivel}
     >
       <div className="grid grid-cols-2 gap-2.5">
-        <WhatsAppLink
-          className={cn(buttonVariants({ variant: "outlineDark", size: "pillMd" }), "w-full")}
-          ariaLabel="WhatsApp: abre o WhatsApp"
-        >
-          WhatsApp
-        </WhatsAppLink>
-        <Link href="/diagnostico/" className={cn(buttonVariants({ variant: "brand", size: "pillMd" }), "w-full")}>
-          Diagnóstico
+        <Link href="/#contato" className={cn(buttonVariants({ variant: "outlineDark", size: "pillMd" }), "w-full")}>
+          Formulário
         </Link>
+        <WhatsAppLink
+          mensagem={site.mensagens.diagnostico}
+          className={cn(buttonVariants({ variant: "brand", size: "pillMd" }), "w-full")}
+          ariaLabel="Agendar diagnóstico: abre o WhatsApp"
+        >
+          Agendar diagnóstico
+        </WhatsAppLink>
       </div>
     </div>
   );
@@ -94,7 +96,7 @@ export function BackToTop() {
       aria-label="Voltar ao topo"
       tabIndex={visivel ? 0 : -1}
       className={cn(
-        "fixed right-4 bottom-24 z-30 hidden size-12 items-center justify-center rounded-full border border-line bg-white shadow-lg transition-[opacity,transform] duration-300 hover:border-brand active:scale-95 lg:right-8 lg:bottom-8 lg:flex",
+        "fixed right-4 bottom-24 z-30 hidden size-12 items-center justify-center rounded-lg border border-hair-2 bg-ink-2 text-ice transition-[opacity,transform] duration-300 hover:border-brand active:scale-95 lg:right-8 lg:bottom-8 lg:flex",
         visivel ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0",
       )}
     >
@@ -116,7 +118,7 @@ export function CookieBanner() {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="anim-fade-up fixed inset-x-4 bottom-4 z-50 max-w-md rounded-3xl border border-ink-line bg-ink-2 p-5 text-[0.9375rem] text-[#d4d4d4] shadow-2xl sm:left-6 sm:right-auto sm:bottom-6"
+      className="anim-fade-up fixed inset-x-4 bottom-4 z-50 max-w-md rounded-xl border border-hair-2 bg-ink-2 p-5 text-[0.9375rem] text-body shadow-2xl sm:left-6 sm:right-auto sm:bottom-6"
     >
       <p>
         Usamos cookies para medir o desempenho do site e das campanhas, conforme a LGPD. Você escolhe.{" "}

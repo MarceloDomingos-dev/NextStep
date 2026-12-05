@@ -253,7 +253,7 @@ export function Quiz() {
     setEtapa("intro");
   };
 
-  const cartao = "rounded-3xl border border-line bg-white p-6 shadow-[0_20px_60px_-45px_rgba(0,0,0,0.3)] sm:p-9 lg:p-12";
+  const cartao = "rounded-3xl border border-line bg-ink-2 p-6 shadow-[0_20px_60px_-45px_rgba(0,0,0,0.3)] sm:p-9 lg:p-12";
   const tituloClasse = "font-extrabold tracking-[-0.025em] outline-none";
 
   /* ---------- Abertura ---------- */
@@ -329,7 +329,7 @@ export function Quiz() {
                   key={o.valor}
                   className={cn(
                     "flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 transition-colors duration-200 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand",
-                    marcada ? "border-brand bg-brand-tint font-semibold" : "border-line bg-white hover:border-[#a3a3a3]",
+                    marcada ? "border-brand bg-brand-tint font-semibold" : "border-line bg-ink-2 hover:border-hair-2",
                   )}
                 >
                   <input
@@ -351,7 +351,7 @@ export function Quiz() {
                     aria-hidden="true"
                     className={cn(
                       "hidden size-7 shrink-0 items-center justify-center rounded-lg border text-sm font-semibold sm:flex",
-                      marcada ? "border-brand bg-white text-brand-text" : "border-line text-subtle",
+                      marcada ? "border-brand bg-ink-2 text-brand-text" : "border-line text-subtle",
                     )}
                   >
                     {i + 1}
@@ -392,7 +392,7 @@ export function Quiz() {
   /* ---------- Formulário ---------- */
   if (etapa === "form") {
     const campo =
-      "mt-1.5 h-12 w-full rounded-xl border border-[#bdbdbd] bg-white px-4 text-base placeholder:text-[#8a8a8a] aria-invalid:border-destructive";
+      "mt-1.5 h-12 w-full rounded-xl border border-hair-2 bg-ink-2 px-4 text-base placeholder:text-slate-2 aria-invalid:border-destructive";
     const campos: { nome: keyof Dados; label: string; tipo?: string; auto: string; modo?: "tel" | "email" | "text"; ex: string }[] = [
       { nome: "nome", label: "Nome", auto: "name", ex: "Maria Silva…" },
       { nome: "empresa", label: "Empresa", auto: "organization", ex: "Nome da empresa…" },
@@ -460,7 +460,7 @@ export function Quiz() {
                 type="checkbox"
                 aria-invalid={errors.consentimento ? true : undefined}
                 aria-describedby={errors.consentimento ? "erro-consentimento" : undefined}
-                className="mt-0.5 size-6 shrink-0 rounded-md accent-[#EF6C22]"
+                className="mt-0.5 size-6 shrink-0 rounded-md accent-[#2563EB]"
                 {...register("consentimento")}
               />
               <span>

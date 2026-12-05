@@ -1,16 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Quote } from "lucide-react";
-import { clientes, depoimentos, numeros, site } from "@/content/site";
-import { cursos } from "@/content/cursos";
-import { comoFunciona, diferenciais, solucoes } from "@/content/servicos";
-import { faq } from "@/content/faq";
-import { Hero } from "@/components/home/hero";
-import { Intro } from "@/components/home/intro";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { cases, numeros, portfolio, site } from "@/content/site";
+import { ecossistema, faqAgencia, hero, metodo, resultados, trafego } from "@/content/agencia";
+import { AutomacaoMini, DashboardMockup, FunilMockup, MarketingMini, SiteMini } from "@/components/home/mockups";
+import { FormContato } from "@/components/home/form-contato";
 import { Provas } from "@/components/home/provas";
-import { CourseCard, InCompanyCard } from "@/components/site/course-card";
 import { FaqList } from "@/components/site/faq-list";
-import { CtaFinal } from "@/components/site/cta-final";
-import { GlowFollow } from "@/components/site/glow-follow";
 import { Counter, Reveal } from "@/components/site/motion";
 import { WhatsAppLink } from "@/components/site/whatsapp";
 import { JsonLd, faqLd } from "@/components/site/json-ld";
@@ -18,99 +13,241 @@ import { buttonVariants } from "@/components/ui/button";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
-/** Cabeçalho padrão de seção: rótulo, título (com destaque em serifa) e apoio. */
-function Cabecalho({
-  rotulo,
-  titulo,
-  destaque,
-  apoio,
-  escuro = false,
-  className,
-}: {
-  rotulo: string;
-  titulo: string;
-  destaque?: string;
-  apoio?: string;
-  escuro?: boolean;
-  className?: string;
-}) {
+/** Cabeçalho de seção: rótulo, título e apoio, alinhados à grade. */
+function Cabecalho({ rotulo, titulo, apoio, id, className }: { rotulo: string; titulo: string; apoio?: string; id?: string; className?: string }) {
   return (
-    <div className={cn("max-w-3xl", className)}>
-      <p className={cn("eyebrow", escuro && "on-dark")}>{rotulo}</p>
-      <h2 className="h-section mt-4">
-        {titulo}
-        {destaque && (
-          <>
-            {" "}
-            <span className={cn("serif-accent", escuro ? "text-brand-light" : "text-brand-text")}>{destaque}</span>
-          </>
-        )}
-      </h2>
-      {apoio && <p className={cn("mt-5 text-lg leading-relaxed", escuro ? "text-white/70" : "text-body")}>{apoio}</p>}
+    <div className={cn("grid gap-6 lg:grid-cols-12 lg:gap-8", className)}>
+      <div className="lg:col-span-7">
+        <p className="eyebrow">{rotulo}</p>
+        <h2 id={id} className="h-section mt-5 text-ice">
+          {titulo}
+        </h2>
+      </div>
+      {apoio && <p className="self-end text-lg leading-relaxed text-slate lg:col-span-4 lg:col-start-9">{apoio}</p>}
     </div>
   );
 }
 
+const miniVisual = { sites: SiteMini, automacao: AutomacaoMini, marketing: MarketingMini } as const;
+
 export default function Home() {
   const visiveis = numeros.filter((n) => n.visivel);
-  const vitrine = [...cursos].sort((a, b) => Number(!!b.destaque) - Number(!!a.destaque)).slice(0, 3);
 
   return (
     <>
-      <Intro />
-      <Hero />
-
-      {/* 3. Autoridade / prova social */}
-      <section aria-labelledby="autoridade-titulo" className="section bg-white">
-        <div className="container-ns">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="eyebrow">Prova social</p>
-              <h2 id="autoridade-titulo" className="h-section mt-4">
-                Números que a gente <span className="serif-accent text-brand-text">assina embaixo.</span>
-              </h2>
+      {/* 1. Hero */}
+      <section id="inicio" aria-labelledby="hero-titulo" className="relative overflow-hidden bg-ink-0 pt-28 pb-16 lg:pt-40 lg:pb-24">
+        <div aria-hidden="true" className="grid-dark absolute inset-0" />
+        <div className="container-ns relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-6">
+            <p className="eyebrow anim-fade-up">{hero.rotulo}</p>
+            <h1
+              id="hero-titulo"
+              className="anim-fade-up mt-6 font-display font-bold tracking-[-0.028em] text-ice [animation-delay:60ms]"
+              style={{ fontSize: "clamp(2.3rem, 1.3rem + 3.2vw, 3.8rem)", lineHeight: 1.04 }}
+            >
+              {hero.titulo}
+            </h1>
+            <p className="anim-fade-up mt-6 max-w-xl text-lg leading-relaxed text-slate [animation-delay:120ms] lg:text-xl">{hero.subtitulo}</p>
+            <div className="anim-fade-up mt-9 flex flex-col gap-3 [animation-delay:180ms] sm:flex-row">
+              <WhatsAppLink
+                mensagem={site.mensagens.diagnostico}
+                className={cn(buttonVariants({ variant: "brand", size: "pill" }), "group")}
+                ariaLabel="Agendar diagnóstico: abre o WhatsApp"
+              >
+                {hero.ctaPrincipal}
+                <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </WhatsAppLink>
+              <Link href="#metodo" className={buttonVariants({ variant: "outlineLight", size: "pill" })}>
+                {hero.ctaSecundario}
+              </Link>
             </div>
-            <p className="text-lg leading-relaxed text-body lg:col-span-6 lg:col-start-7">
-              Resultado medido em venda, não em curtida. Esses são os números que já entregamos para empresas que
-              decidiram dar o próximo passo com a gente.
-            </p>
           </div>
+          <div className="anim-fade-up [animation-delay:200ms] lg:col-span-6">
+            <DashboardMockup />
+          </div>
+        </div>
 
-          {visiveis.length > 0 && (
-            <dl className="mt-12 grid border-t border-ink sm:grid-cols-3 lg:mt-16">
+        {visiveis.length > 0 && (
+          <div className="container-ns relative mt-16 lg:mt-24">
+            <dl className="grid border-t border-hair sm:grid-cols-3">
               {visiveis.map((n, i) => (
-                <Reveal
-                  key={n.legenda}
-                  delay={i * 0.08}
-                  className={cn(
-                    "flex flex-col-reverse gap-2 border-b border-line py-8 sm:border-b-0 sm:py-10",
-                    i > 0 && "sm:border-l sm:pl-8 lg:pl-10",
-                  )}
-                >
-                  <dt className="text-base text-subtle">{n.legenda}</dt>
-                  <dd className="font-display text-[3.25rem] leading-none font-extrabold tracking-[-0.04em] tabular-nums lg:text-[4.5rem]">
+                <div key={n.legenda} className={cn("flex flex-col-reverse gap-2 border-b border-hair py-6 sm:border-b-0 sm:py-8", i > 0 && "sm:border-l sm:pl-8")}>
+                  <dt className="text-[0.9375rem] text-slate">{n.legenda}</dt>
+                  <dd className="mono font-display text-4xl font-bold tracking-[-0.03em] text-ice lg:text-5xl">
                     <Counter valor={n.valor} prefixo={n.prefixo} sufixo={n.sufixo} />
                   </dd>
-                </Reveal>
+                </div>
               ))}
             </dl>
+          </div>
+        )}
+      </section>
+
+      {/* 2. Serviço principal: tráfego */}
+      <section id="trafego" aria-labelledby="trafego-titulo" className="section border-t border-hair bg-ink">
+        <div className="container-ns">
+          <Cabecalho id="trafego-titulo" rotulo={trafego.rotulo} titulo={trafego.titulo} apoio={trafego.apoio} />
+
+          <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-8">
+            <ul className="grid border-t border-l border-hair sm:grid-cols-2 lg:col-span-7">
+              {trafego.frentes.map((f, i) => (
+                <Reveal as="li" key={f.titulo} delay={i * 0.05} className="border-r border-b border-hair p-7 lg:p-8">
+                  <span className="mono text-xs font-medium text-slate-2">0{i + 1}</span>
+                  <h3 className="mt-6 font-display text-xl font-semibold text-ice">{f.titulo}</h3>
+                  <p className="mt-2.5 leading-relaxed text-slate">{f.texto}</p>
+                </Reveal>
+              ))}
+            </ul>
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <FunilMockup />
+              <div className="panel p-6 lg:p-7">
+                <h3 className="text-sm font-semibold text-ice">O que você recebe</h3>
+                <ul className="mt-4 flex flex-col gap-3">
+                  {trafego.entregaveis.map((e) => (
+                    <li key={e} className="flex items-start gap-3 text-[0.9375rem] text-body">
+                      <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-brand-light" />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+                <WhatsAppLink
+                  mensagem={site.mensagens.trafego}
+                  className={cn(buttonVariants({ variant: "brand", size: "pillMd" }), "mt-6 w-full")}
+                  ariaLabel="Falar com especialista em tráfego: abre o WhatsApp"
+                >
+                  Falar com especialista
+                </WhatsAppLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Ecossistema */}
+      <section id="solucoes" aria-labelledby="solucoes-titulo" className="section border-t border-hair bg-ink-2">
+        <div className="container-ns">
+          <Cabecalho id="solucoes-titulo" rotulo={ecossistema.rotulo} titulo={ecossistema.titulo} apoio={ecossistema.apoio} />
+          <ul className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-3">
+            {ecossistema.itens.map((s, i) => {
+              const Visual = miniVisual[s.id as keyof typeof miniVisual];
+              return (
+                <Reveal as="li" key={s.id} delay={i * 0.06} className="flex flex-col rounded-[14px] border border-hair bg-ink p-6 lg:p-7">
+                  <Visual />
+                  <h3 className="mt-7 font-display text-xl font-semibold text-ice">{s.titulo}</h3>
+                  <p className="mt-2.5 leading-relaxed text-slate">{s.texto}</p>
+                  <ul className="mt-5 flex flex-col gap-2 border-t border-hair pt-5 text-[0.9375rem] text-body">
+                    {s.pontos.map((p) => (
+                      <li key={p} className="flex items-center gap-2.5">
+                        <span aria-hidden="true" className="size-1 bg-brand-light" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <WhatsAppLink
+                    mensagem={s.mensagem}
+                    className="group mt-auto inline-flex min-h-11 items-center gap-1.5 pt-6 text-[0.9375rem] font-semibold text-ice hover:text-brand-light"
+                    ariaLabel={`Conversar sobre ${s.titulo}: abre o WhatsApp`}
+                  >
+                    Conversar sobre isso
+                    <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </WhatsAppLink>
+                </Reveal>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* 4. Metodologia */}
+      <section id="metodo" aria-labelledby="metodo-titulo" className="section border-t border-hair bg-ink">
+        <div className="container-ns">
+          <Cabecalho id="metodo-titulo" rotulo={metodo.rotulo} titulo={metodo.titulo} />
+          <ol className="mt-14 grid border-t border-hair sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+            {metodo.passos.map((p, i) => (
+              <Reveal
+                as="li"
+                key={p.titulo}
+                delay={i * 0.06}
+                className={cn("relative border-b border-hair py-8 sm:pr-8 lg:border-b-0 lg:py-10", i > 0 && "lg:border-l lg:pl-8", i % 2 === 1 && "sm:border-l sm:pl-8")}
+              >
+                <span aria-hidden="true" className={cn("absolute -top-px left-0 h-px w-12 bg-brand", (i > 0) && "lg:left-8", i % 2 === 1 && "sm:left-8")} />
+                <span className="mono text-sm font-medium text-slate-2">Etapa 0{i + 1}</span>
+                <h3 className="mt-4 font-display text-2xl font-semibold text-ice">{p.titulo}</h3>
+                <p className="mt-2.5 leading-relaxed text-slate">{p.texto}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5. Prova social / portfólio */}
+      <section id="resultados" aria-labelledby="resultados-titulo" className="section border-t border-hair bg-ink-2">
+        <div className="container-ns">
+          <Cabecalho id="resultados-titulo" rotulo={resultados.rotulo} titulo={resultados.titulo} apoio={resultados.apoio} />
+
+          <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:items-start lg:gap-8">
+            <dl className="grid border-t border-hair lg:col-span-7">
+              {visiveis.map((n) => (
+                <div key={n.legenda} className="flex flex-col gap-1 border-b border-hair py-7 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                  <dd className="mono order-1 font-display text-5xl font-bold tracking-[-0.03em] text-ice lg:text-6xl">
+                    {n.prefixo}
+                    {n.valor}
+                    {n.sufixo}
+                  </dd>
+                  <dt className="order-2 text-lg text-slate sm:text-right">{n.legenda}</dt>
+                </div>
+              ))}
+            </dl>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <Provas />
+            </div>
+          </div>
+
+          {cases.length > 0 && (
+            <div className="mt-20">
+              <h3 className="text-sm font-semibold tracking-[0.16em] text-slate uppercase">Campanhas</h3>
+              <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {cases.map((c) => (
+                  <li key={c.cliente} className="flex flex-col rounded-[14px] border border-hair bg-ink p-7">
+                    <p className="text-sm text-slate-2">
+                      {c.segmento} · {c.periodo}
+                    </p>
+                    <p className="mt-2 font-display text-xl font-semibold text-ice">{c.cliente}</p>
+                    <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-hair bg-hair">
+                      {c.metricas.map((m) => (
+                        <div key={m.rotulo} className="bg-ink-2 px-4 py-3">
+                          <dt className="text-[0.6875rem] tracking-wide text-slate-2 uppercase">{m.rotulo}</dt>
+                          <dd className="mono mt-1 text-lg font-semibold text-ice">{m.valor}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-5 text-[0.9375rem] leading-relaxed text-slate">{c.resumo}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
 
-          {clientes.length > 0 && (
-            <div className="mt-12 border-t border-line pt-10">
-              <p className="text-center text-sm font-semibold tracking-[0.14em] text-subtle uppercase">
-                Empresas que confiam na Next Step
-              </p>
-              <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-                {clientes.map((c) => (
-                  <li key={c.nome}>
+          {portfolio.length > 0 && (
+            <div className="mt-20">
+              <h3 className="text-sm font-semibold tracking-[0.16em] text-slate uppercase">Sites desenvolvidos</h3>
+              <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {portfolio.map((p) => (
+                  <li key={p.nome} className="group overflow-hidden rounded-[14px] border border-hair bg-ink">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={asset(c.src)}
-                      alt={c.nome}
-                      loading="lazy"
-                      className="h-9 w-auto opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
-                    />
+                    <img src={asset(p.imagem)} alt={`Site ${p.nome}`} loading="lazy" className="aspect-[16/10] w-full border-b border-hair object-cover object-top" />
+                    <div className="flex items-center justify-between gap-4 p-5">
+                      <div>
+                        <p className="font-semibold text-ice">{p.nome}</p>
+                        <p className="text-sm text-slate-2">{p.tipo}</p>
+                      </div>
+                      {p.url && (
+                        <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir o site ${p.nome}`} className="inline-flex size-10 items-center justify-center rounded-lg border border-hair-2 text-slate hover:text-ice">
+                          <ArrowUpRight aria-hidden="true" className="size-4" />
+                        </a>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -119,228 +256,59 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Soluções */}
-      <section id="solucoes" className="section on-dark relative overflow-hidden bg-ink text-white">
-        <div aria-hidden="true" className="grid-dark absolute inset-0 opacity-60" />
-        <div className="container-ns relative">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <Cabecalho
-              escuro
-              rotulo="Nossas soluções"
-              titulo="Três frentes, um objetivo:"
-              destaque="sua empresa vendendo mais com menos esforço."
-            />
-            <Link
-              href="/diagnostico/"
-              className="group inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-white/80 hover:text-white"
-            >
-              Não sabe por onde começar? Faça o diagnóstico
-              <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          <ul className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5">
-            {solucoes.map((s, i) => (
-              <Reveal as="li" key={s.id} delay={i * 0.08}>
-                <GlowFollow className="group h-full rounded-3xl border border-white/10 bg-ink-2 transition-[border-color,transform] duration-300 ease-[var(--ease-step)] hover:-translate-y-1 hover:border-brand/70">
-                  <article className="relative flex h-full flex-col p-7 lg:p-9">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-sm font-bold text-brand-light">0{i + 1}</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="size-6 text-white/30 transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-light"
-                      />
-                    </div>
-                    <h3 className="mt-8 font-display text-[1.75rem] leading-[1.08] font-extrabold tracking-[-0.02em] lg:text-[2rem]">
-                      {s.nome}
-                    </h3>
-                    <p className="mt-6 text-xs font-bold tracking-[0.14em] text-white/45 uppercase">O problema</p>
-                    <p className="mt-2 text-lg font-semibold text-white">{s.problema}</p>
-                    <p className="mt-4 leading-relaxed text-white/70">{s.solucao}</p>
-                    <ul className="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-6 text-[0.9375rem] text-white/85">
-                      {s.entregas.map((e) => (
-                        <li key={e} className="flex items-center gap-2.5">
-                          <Check aria-hidden="true" className="size-4 shrink-0 text-brand-light" />
-                          {e}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-8">
-                      <WhatsAppLink
-                        mensagem={s.mensagem}
-                        className={cn(buttonVariants({ variant: "brand", size: "pillMd" }))}
-                        ariaLabel={`Falar sobre ${s.nome}: abre o WhatsApp`}
-                      >
-                        Falar com especialista
-                      </WhatsAppLink>
-                      {s.href && (
-                        <Link href={s.href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-brand-light">
-                          {s.cta}
-                        </Link>
-                      )}
-                    </div>
-                  </article>
-                </GlowFollow>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 5. Área de Aprendizado */}
-      <section id="aprendizado" className="section bg-bone">
-        <div className="container-ns">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <Cabecalho
-              rotulo="Área de Aprendizado"
-              titulo="Conhecimento prático para quem constrói negócios"
-              destaque="de verdade."
-              apoio="Programas diretos ao ponto, criados por quem vive o dia a dia de empresa. Para você começar, para o seu time evoluir e para a sua empresa crescer, online ou in company."
-            />
-            <Link
-              href="/cursos/"
-              className={cn(buttonVariants({ variant: "outlineDark", size: "pillMd" }), "hidden shrink-0 sm:inline-flex")}
-            >
-              Ver todos os programas
-            </Link>
-          </div>
-
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5">
-            {vitrine.map((c, i) => (
-              <Reveal as="li" key={c.slug} delay={i * 0.07}>
-                <CourseCard curso={c} />
-              </Reveal>
-            ))}
-          </ul>
-
-          <Reveal className="mt-4 lg:mt-5">
-            <InCompanyCard horizontal />
-          </Reveal>
-
-          <Link href="/cursos/" className={cn(buttonVariants({ variant: "outlineDark", size: "pillMd" }), "mt-6 w-full sm:hidden")}>
-            Ver todos os programas
-          </Link>
-        </div>
-      </section>
-
-      {/* 6. Sobre + Metodologia */}
-      <section id="sobre" className="section on-dark relative overflow-hidden bg-ink text-white">
-        <div aria-hidden="true" className="glow absolute -bottom-60 -left-40 size-[640px] opacity-70" />
-        <div className="container-ns relative">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-6">
-              <Cabecalho
-                escuro
-                rotulo="Sobre nós"
-                titulo="Nascemos em BH para levar pequenas e médias empresas ao"
-                destaque="próximo passo."
-              />
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-                A Next Step une marketing, tecnologia e educação em um só parceiro. A gente cuida de trazer o cliente,
-                organizar o processo e preparar o time, para a empresa crescer sem depender de sorte.
-              </p>
-            </div>
-            <ul className="flex flex-col gap-3 lg:col-span-5 lg:col-start-8">
-              {diferenciais.map((d, i) => (
-                <Reveal as="li" key={d.titulo} delay={i * 0.08} className="rounded-2xl border border-white/10 bg-ink-2 p-6">
-                  <h3 className="font-display text-lg font-bold">{d.titulo}</h3>
-                  <p className="mt-1.5 text-white/65">{d.texto}</p>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-20 border-t border-white/10 pt-14 lg:mt-28 lg:pt-20">
-            <Cabecalho escuro rotulo="Metodologia" titulo="O Método Next Step:" destaque="do diagnóstico ao resultado." />
-            <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0">
-              {comoFunciona.map((p, i) => (
-                <Reveal
-                  as="li"
-                  key={p.titulo}
-                  delay={i * 0.08}
-                  className={cn("relative rounded-2xl border border-white/10 p-6 lg:rounded-none lg:border-0 lg:border-l lg:p-0 lg:pr-8 lg:pl-8", i === 0 && "lg:border-l-0 lg:pl-0")}
-                >
-                  {/* Degrau: cada passo começa um pouco mais alto, como a escada da marca */}
-                  <div className="lg:pt-[var(--sobe)]" style={{ "--sobe": `${(3 - i) * 28}px` } as React.CSSProperties}>
-                    <span className="font-display text-5xl font-extrabold text-brand-light/90">0{i + 1}</span>
-                    <h3 className="mt-4 font-display text-xl font-bold">{p.titulo}</h3>
-                    <p className="mt-2 text-white/65">{p.texto}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Cases e depoimentos */}
-      <section id="resultados" className="section bg-white">
-        <div className="container-ns grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-6">
-            <Cabecalho
-              rotulo="Cases e resultados"
-              titulo="Resultados reais,"
-              destaque="sem maquiagem."
-              apoio="Mostramos só o que dá para comprovar. Esta placa marca R$ 1 milhão em vendas feitas no digital com estratégias da Next Step."
-            />
-            <ul className="mt-8 flex flex-col gap-3">
-              {visiveis.map((n) => (
-                <li key={n.legenda} className="flex items-baseline gap-4 border-b border-line pb-3">
-                  <strong className="font-display text-2xl font-extrabold whitespace-nowrap">
-                    {n.prefixo}
-                    {n.valor}
-                    {n.sufixo}
-                  </strong>
-                  <span className="text-body">{n.legenda}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <Provas />
-          </div>
-        </div>
-
-        {depoimentos.length > 0 && (
-          <div className="container-ns mt-16 lg:mt-24">
-            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-              {depoimentos.map((d, i) => (
-                <Reveal as="li" key={d.nome} delay={(i % 3) * 0.07} className="flex flex-col rounded-2xl border border-line bg-bone p-7">
-                  <Quote aria-hidden="true" className="size-7 text-brand" />
-                  <blockquote className="mt-4 flex-1 text-lg leading-relaxed">“{d.texto}”</blockquote>
-                  <p className="mt-6 border-t border-line pt-4">
-                    <strong className="block">{d.nome}</strong>
-                    <span className="text-sm text-subtle">
-                      {d.cargo}, {d.empresa} · {d.tipo}
-                    </span>
-                  </p>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
-
       {/* FAQ */}
-      <section className="section bg-bone">
-        <div className="container-ns grid gap-8 lg:grid-cols-12 lg:gap-6">
+      <section aria-labelledby="faq-titulo" className="section border-t border-hair bg-ink">
+        <div className="container-ns grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <p className="eyebrow">Dúvidas</p>
-            <h2 className="h-section mt-4">Perguntas frequentes</h2>
+            <p className="eyebrow">Dúvidas frequentes</p>
+            <h2 id="faq-titulo" className="h-section mt-5 text-ice">
+              Antes de conversar
+            </h2>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
-            <FaqList itens={faq} />
+            <FaqList itens={faqAgencia} escuro />
           </div>
         </div>
       </section>
 
-      <CtaFinal
-        titulo="Qual é o próximo passo da sua empresa?"
-        mensagem={site.mensagens.especialista}
-        rotuloWhats="Falar com um especialista"
-        secundario={{ label: "Quero meu diagnóstico gratuito", href: "/diagnostico/" }}
-      />
-      <JsonLd data={faqLd(faq)} />
+      {/* 6. CTA final */}
+      <section id="contato" aria-labelledby="contato-titulo" className="section border-t border-hair bg-ink-0">
+        <div className="container-ns grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">Diagnóstico</p>
+            <h2 id="contato-titulo" className="h-section mt-5 text-ice">
+              Vamos olhar os números da sua empresa.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate">
+              Em uma conversa, entendemos onde está o investimento hoje, o que trava as vendas e qual é o próximo passo. Sem compromisso.
+            </p>
+            <ul className="mt-8 flex flex-col gap-4 border-t border-hair pt-8 text-[0.9375rem]">
+              <li>
+                <span className="block text-sm text-slate-2">WhatsApp comercial</span>
+                <WhatsAppLink mensagem={site.mensagens.diagnostico} className="font-semibold text-ice hover:text-brand-light" ariaLabel={`WhatsApp ${site.contato.telefone}: abre o WhatsApp`}>
+                  {site.contato.telefone}
+                </WhatsAppLink>
+              </li>
+              <li>
+                <span className="block text-sm text-slate-2">E-mail</span>
+                <a href={`mailto:${site.contato.email}`} className="font-semibold [overflow-wrap:anywhere] text-ice hover:text-brand-light">
+                  {site.contato.email}
+                </a>
+              </li>
+              <li>
+                <span className="block text-sm text-slate-2">Onde estamos</span>
+                <span className="font-semibold text-ice">
+                  {site.contato.cidade}, {site.contato.uf} · atendimento em todo o Brasil
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <FormContato />
+          </div>
+        </div>
+      </section>
+      <JsonLd data={faqLd(faqAgencia)} />
     </>
   );
 }

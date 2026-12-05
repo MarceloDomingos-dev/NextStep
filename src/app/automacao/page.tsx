@@ -42,7 +42,7 @@ export default function AutomacaoPage() {
           <h2 className="h-section">Onde o tempo da equipe vai embora</h2>
           <ul className="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-5">
             {automacao.dores.map((d, i) => (
-              <Reveal as="li" key={d} delay={i * 0.07} className="rounded-3xl border border-line bg-white p-6 text-xl leading-snug font-bold lg:p-9 lg:text-2xl">
+              <Reveal as="li" key={d} delay={i * 0.07} className="rounded-3xl border border-line bg-ink-2 p-6 text-xl leading-snug font-bold lg:p-9 lg:text-2xl">
                 {d}
               </Reveal>
             ))}
@@ -54,7 +54,7 @@ export default function AutomacaoPage() {
       <section className="section bg-ink text-white">
         <div className="container-ns">
           <h2 className="h-section">Antes e depois</h2>
-          <p className="mt-3 text-[#bdbdbd]">Exemplos ilustrativos de tarefas que costumamos automatizar.</p>
+          <p className="mt-3 text-slate">Exemplos ilustrativos de tarefas que costumamos automatizar.</p>
           <ul className="mt-8 flex flex-col gap-3 lg:mt-12 lg:gap-5">
             {automacao.antesDepois.map((par, i) => (
               <Reveal
@@ -65,10 +65,10 @@ export default function AutomacaoPage() {
               >
                 <div className="rounded-3xl border border-dashed border-[#404040] p-6 lg:p-8">
                   <strong className="block text-sm font-semibold text-[#a3a3a3]">Antes</strong>
-                  <p className="mt-2 text-lg text-[#d4d4d4]">{par.antes}</p>
+                  <p className="mt-2 text-lg text-body">{par.antes}</p>
                 </div>
                 <ArrowRight aria-hidden="true" className="mx-auto size-6 rotate-90 self-center text-brand lg:rotate-0" />
-                <div className="rounded-3xl bg-white p-6 text-ink lg:p-8">
+                <div className="rounded-3xl bg-ink-2 p-6 text-ice lg:p-8">
                   <strong className="flex items-center gap-1.5 text-sm font-semibold text-brand-text">
                     <Check aria-hidden="true" strokeWidth={3} className="size-4" />
                     Depois

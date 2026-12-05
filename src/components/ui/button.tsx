@@ -18,12 +18,12 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         brand:
-          "rounded-full bg-[image:var(--grad-brand)] font-bold text-ink shadow-[0_10px_30px_-12px_rgba(239,108,34,0.7)] hover:brightness-105 active:scale-[0.98]",
-        dark: "rounded-full bg-ink font-semibold text-white hover:bg-[#262626] active:scale-[0.98]",
+          "rounded-lg bg-brand font-semibold text-white hover:bg-brand-hover active:scale-[0.99]",
+        dark: "rounded-lg border border-hair-2 bg-ink-2 font-semibold text-ice hover:bg-ink-3 active:scale-[0.99]",
         outlineDark:
-          "rounded-full border-[1.5px] border-ink bg-transparent font-semibold text-ink hover:bg-ink hover:text-white active:scale-[0.98]",
+          "rounded-lg border border-hair-2 bg-transparent font-semibold text-ice hover:border-white/30 hover:bg-white/[0.04] active:scale-[0.99]",
         outlineLight:
-          "rounded-full border-[1.5px] border-white bg-transparent font-semibold text-white hover:bg-white hover:text-ink active:scale-[0.98]",
+          "rounded-lg border border-hair-2 bg-transparent font-semibold text-ice hover:border-white/30 hover:bg-white/[0.04] active:scale-[0.99]",
       },
       size: {
         default:
@@ -31,8 +31,8 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        pill: "h-14 gap-2 px-7 text-base",
-        pillMd: "h-12 gap-2 px-6 text-[0.9375rem]",
+        pill: "h-13 gap-2 px-6 text-[0.9375rem]",
+        pillMd: "h-11 gap-2 px-5 text-[0.9375rem]",
         icon: "size-8",
         "icon-xs":
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",

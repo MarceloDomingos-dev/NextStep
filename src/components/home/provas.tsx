@@ -24,7 +24,7 @@ export function Provas() {
                 type="button"
                 onClick={() => setAberta(i)}
                 aria-label={`Ampliar foto: ${p.legenda}`}
-                className="group block w-full cursor-zoom-in overflow-hidden rounded-3xl border border-line bg-white"
+                className="group block w-full cursor-zoom-in overflow-hidden rounded-[14px] border border-hair bg-ink"
               >
                 <Picture
                   nome={nomeBase(p.src)}
@@ -37,13 +37,13 @@ export function Provas() {
                 />
               </button>
             </ClipReveal>
-            <figcaption className="mt-3 text-[0.9375rem] font-bold lg:text-base">{p.legenda}</figcaption>
+            <figcaption className="mt-3 text-sm text-slate">{p.legenda}</figcaption>
           </figure>
         ))}
       </div>
 
       <Dialog open={aberta !== null} onOpenChange={(o) => !o && setAberta(null)}>
-        <DialogContent className="max-h-[92dvh] w-auto max-w-[min(92vw,560px)] rounded-3xl bg-white p-3 sm:max-w-[560px]">
+        <DialogContent className="max-h-[92dvh] w-auto max-w-[min(92vw,560px)] rounded-xl bg-ink-2 p-3 sm:max-w-[560px]">
           <DialogTitle className="sr-only">{foto?.legenda ?? "Foto"}</DialogTitle>
           <DialogDescription className="sr-only">
             Foto {(aberta ?? 0) + 1} de {provas.length}

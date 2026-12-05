@@ -22,12 +22,12 @@ export default function CursosPage() {
           <Trilha escuro itens={[{ label: "Área de Aprendizado" }]} />
           <p className="eyebrow mt-8">Área de Aprendizado</p>
           <h1
-            className="mt-4 max-w-4xl font-display font-extrabold tracking-[-0.035em]"
+            className="mt-4 max-w-4xl font-display font-bold tracking-[-0.035em]"
             style={{ fontSize: "clamp(2.1rem, 1.3rem + 3.6vw, 4.25rem)", lineHeight: 1.03 }}
           >
             Conhecimento prático para quem constrói negócios <span className="serif-accent text-brand-light">de verdade.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/75 lg:text-xl">
+          <p className="mt-6 max-w-2xl text-lg text-slate lg:text-xl">
             Escolha o programa, veja a ementa e fale com a gente no WhatsApp para se inscrever. Online, in company ou em
             imersão online, sempre com certificado.
           </p>

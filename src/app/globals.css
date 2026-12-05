@@ -6,9 +6,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-archivo);
-  --font-display: var(--font-archivo);
-  --font-serif: var(--font-instrument);
+  --font-heading: var(--font-jakarta);
+  --font-display: var(--font-jakarta);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -33,45 +32,53 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Marca Next Step */
-  --color-ink: #0a0a0a;
-  --color-ink-2: #141414;
-  --color-ink-line: #262626;
+  /* Marca Next Step (dez/2026): azul-marinho + acento azul elétrico */
+  --color-ink: #060e1f; /* fundo principal */
+  --color-ink-0: #040b16; /* hero e rodapé */
+  --color-ink-2: #0b172a; /* cards e seções secundárias */
+  --color-ink-3: #10203a; /* hover de card */
+  --color-ink-line: rgba(255, 255, 255, 0.08);
+  --color-hair: rgba(255, 255, 255, 0.08);
+  --color-hair-2: rgba(255, 255, 255, 0.14);
+  --color-ice: #f8fafc; /* texto principal no escuro */
+  --color-slate: #94a3b8; /* texto de apoio no escuro */
+  --color-slate-2: #64748b;
   --color-paper: #ffffff;
-  --color-mist: #f6f5f2;
-  --color-bone: #f6f5f2;
-  --color-line: #e7e5e0;
-  --color-body: #3a3a3a;
-  --color-subtle: #5f5f5f;
-  --color-brand: #ef6c22;
-  --color-brand-light: #ff8a1f;
-  --color-brand-text: #c2410c;
-  --color-brand-tint: #fff1e8;
+  --color-mist: #0b172a;
+  --color-bone: #0b172a;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-body: #cbd5e1;
+  --color-subtle: #94a3b8;
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4ed8;
+  --color-brand-light: #60a5fa;
+  --color-brand-text: #60a5fa;
+  --color-brand-tint: rgba(37, 99, 235, 0.14);
+  --color-ok: #34d399;
 
   --ease-step: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --card: #ffffff;
-  --card-foreground: #0a0a0a;
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --primary: #0a0a0a;
+  --background: #060e1f;
+  --foreground: #f8fafc;
+  --card: #0b172a;
+  --card-foreground: #f8fafc;
+  --popover: #0b172a;
+  --popover-foreground: #f8fafc;
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #0a0a0a;
-  --muted: #f5f5f5;
-  --muted-foreground: #555555;
-  --accent: #fff1e8;
-  --accent-foreground: #0a0a0a;
-  --destructive: #b91c1c;
-  --border: #e5e5e5;
-  --input: #d4d4d4;
-  --ring: #ef6c22;
+  --secondary: #0b172a;
+  --secondary-foreground: #f8fafc;
+  --muted: #0b172a;
+  --muted-foreground: #94a3b8;
+  --accent: #10203a;
+  --accent-foreground: #f8fafc;
+  --destructive: #f87171;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: #2563eb;
   --radius: 0.75rem;
-  --grad-brand: linear-gradient(135deg, #ff8a1f, #ef6c22);
 }
 
 @layer base {
@@ -94,7 +101,7 @@
   summary,
   [role="button"] {
     touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(239, 108, 34, 0.15);
+    -webkit-tap-highlight-color: rgba(37, 99, 235, 0.2);
   }
   @media (max-width: 1023px) {
     html {
@@ -114,7 +121,7 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-archivo);
+    font-family: var(--font-jakarta);
     text-wrap: balance;
   }
   p {
@@ -148,68 +155,70 @@
     }
   }
   .h-section {
-    font-family: var(--font-archivo);
-    font-weight: 800;
-    font-stretch: 108%;
-    font-size: clamp(1.85rem, 1.2rem + 2.4vw, 3rem);
+    font-family: var(--font-jakarta);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 1.25rem + 2.2vw, 3rem);
     line-height: 1.1;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.022em;
   }
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-brand-text);
   }
   .eyebrow::before {
     content: "";
-    width: 1.5rem;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
+    width: 6px;
+    height: 6px;
+    background: var(--color-brand);
   }
   .on-dark .eyebrow,
   .eyebrow.on-dark {
-    color: var(--color-brand-light);
+    color: var(--color-slate);
   }
-  /* Destaque executivo: uma ou duas palavras em serifa itálica dentro de um título. */
+  /* Antes um destaque em serifa; agora só um tom mais apagado dentro do título. */
   .serif-accent {
-    font-family: var(--font-instrument), Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    font-stretch: 100%;
-    letter-spacing: -0.01em;
+    font-weight: inherit;
   }
   .font-display {
-    font-family: var(--font-archivo);
-    font-stretch: 112%;
+    font-family: var(--font-jakarta);
   }
-  /* Grade fina de fundo das seções escuras */
+  /* Grade fina de fundo, bem discreta */
   .grid-dark {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 75%);
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
   }
   .glow {
-    background: radial-gradient(closest-side, rgba(255, 138, 31, 0.32), rgba(255, 138, 31, 0));
-    pointer-events: none;
+    display: none;
   }
   .chip {
     display: inline-flex;
     align-items: center;
-    border-radius: 999px;
+    border-radius: 6px;
     background: var(--color-brand-tint);
     color: var(--color-brand-text);
     font-size: 0.8125rem;
     font-weight: 600;
-    padding: 0.25rem 0.7rem;
+    padding: 0.25rem 0.6rem;
     line-height: 1.4;
+  }
+  /* Painel/card padrão no escuro */
+  .panel {
+    border: 1px solid var(--color-hair);
+    background: var(--color-ink-2);
+    border-radius: 14px;
+  }
+  .mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
   }
 }
 
@@ -339,7 +348,7 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #0a0a0a;
+  background: #040b16;
   animation: ns-intro-sai 600ms var(--ease-step) 1500ms both;
 }
 :root[data-intro="off"] .intro {

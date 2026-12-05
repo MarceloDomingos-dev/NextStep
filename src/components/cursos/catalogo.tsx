@@ -41,7 +41,7 @@ export function Catalogo() {
             onClick={() => escolher(f)}
             className={cn(
               "h-11 rounded-full border px-5 text-[0.9375rem] font-semibold transition-colors active:scale-[0.98]",
-              filtro === f ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink",
+              filtro === f ? "border-brand bg-brand text-white" : "border-line bg-ink-2 hover:border-hair-2",
             )}
           >
             {f}

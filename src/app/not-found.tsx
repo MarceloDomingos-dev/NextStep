@@ -16,7 +16,7 @@ export default function NotFound() {
           <path
             d="M2 70 H 24 V 48 H 46 V 26 H 70 V 2"
             fill="none"
-            stroke="#EF6C22"
+            stroke="#2563EB"
             strokeWidth={3}
             strokeLinecap="round"
             strokeLinejoin="round"

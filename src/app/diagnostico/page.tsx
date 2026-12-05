@@ -17,7 +17,7 @@ export default function DiagnosticoPage() {
         <div className="mx-auto max-w-[720px]">
           <Quiz />
           <noscript>
-            <p className="mt-6 rounded-2xl bg-white p-5">
+            <p className="mt-6 rounded-2xl bg-ink-2 p-5">
               O diagnóstico precisa de JavaScript. Se preferir, chame a gente direto no WhatsApp: (31) 99820-9953.
             </p>
           </noscript>
