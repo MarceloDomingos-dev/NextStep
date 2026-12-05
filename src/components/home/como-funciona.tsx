@@ -43,7 +43,7 @@ export function ComoFunciona({ passos }: { passos: Passo[] }) {
         <m.path
           d="M22 130 H 332 V 94 H 642 V 58 H 952 V 22 H 1240"
           fill="none"
-          stroke="#2563EB"
+          stroke="#EF6C22"
           strokeWidth={3}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"

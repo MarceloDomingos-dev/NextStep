@@ -38,7 +38,7 @@ export default function MarketingPage() {
       </PageHero>
 
       {/* A dor */}
-      <section className="section bg-mist">
+      <section className="section tema-claro bg-mist">
         <div className="container-ns">
           <h2 className="h-section">Isso parece com a sua empresa?</h2>
           <ul className="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-5">
@@ -52,7 +52,7 @@ export default function MarketingPage() {
       </section>
 
       {/* Entregas */}
-      <section className="section">
+      <section className="section tema-claro bg-ink">
         <div className="container-ns grid gap-8 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
             <h2 className="h-section">O que entregamos</h2>
@@ -70,7 +70,7 @@ export default function MarketingPage() {
       </section>
 
       {/* Prova */}
-      <section className="section bg-mist">
+      <section className="section tema-claro bg-mist">
         <div className="container-ns grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
             <h2 className="h-section">Vendas reais, feitas no digital</h2>
@@ -93,7 +93,7 @@ export default function MarketingPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section tema-claro bg-ink">
         <div className="container-ns">
           <h2 className="h-section">Como funciona</h2>
           <ComoFunciona passos={comoFunciona} />

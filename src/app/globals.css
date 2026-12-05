@@ -32,7 +32,12 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Marca Next Step (dez/2026): azul-marinho + acento azul elétrico */
+  --ease-step: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme {
+  /* Marca Next Step (dez/2026): azul-marinho no lugar do preto, laranja e branco mantidos.
+     Fora do @theme inline para virar variável CSS: .tema-claro troca os tons nas seções brancas. */
   --color-ink: #060e1f; /* fundo principal */
   --color-ink-0: #040b16; /* hero e rodapé */
   --color-ink-2: #0b172a; /* cards e seções secundárias */
@@ -49,14 +54,13 @@
   --color-line: rgba(255, 255, 255, 0.08);
   --color-body: #cbd5e1;
   --color-subtle: #94a3b8;
-  --color-brand: #2563eb;
-  --color-brand-hover: #1d4ed8;
-  --color-brand-light: #60a5fa;
-  --color-brand-text: #60a5fa;
-  --color-brand-tint: rgba(37, 99, 235, 0.14);
+  --color-brand: #ef6c22;
+  --color-brand-hover: #ff7d33;
+  --color-brand-light: #ff8a1f;
+  --color-brand-text: #ff8a1f;
+  --color-brand-tint: rgba(239, 108, 34, 0.14);
   --color-ok: #34d399;
 
-  --ease-step: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
@@ -66,7 +70,7 @@
   --card-foreground: #f8fafc;
   --popover: #0b172a;
   --popover-foreground: #f8fafc;
-  --primary: #2563eb;
+  --primary: #ef6c22;
   --primary-foreground: #ffffff;
   --secondary: #0b172a;
   --secondary-foreground: #f8fafc;
@@ -77,7 +81,7 @@
   --destructive: #f87171;
   --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.16);
-  --ring: #2563eb;
+  --ring: #ef6c22;
   --radius: 0.75rem;
 }
 
@@ -101,7 +105,7 @@
   summary,
   [role="button"] {
     touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(37, 99, 235, 0.2);
+    -webkit-tap-highlight-color: rgba(239, 108, 34, 0.15);
   }
   @media (max-width: 1023px) {
     html {
@@ -127,6 +131,51 @@
   p {
     text-wrap: pretty;
   }
+}
+
+/* Seções brancas (como no site anterior): os mesmos utilitários passam a usar tons claros. */
+.tema-claro {
+  --color-ink: #ffffff;
+  --color-ink-0: #ffffff;
+  --color-ink-2: #f6f5f2;
+  --color-ink-3: #eeece7;
+  --color-ink-line: #e7e5e0;
+  --color-hair: rgba(4, 11, 22, 0.1);
+  --color-hair-2: rgba(4, 11, 22, 0.18);
+  --color-ice: #040b16;
+  --color-slate: #4b5563;
+  --color-slate-2: #6b7280;
+  --color-mist: #f6f5f2;
+  --color-bone: #f6f5f2;
+  --color-line: #e7e5e0;
+  --color-body: #3a3a3a;
+  --color-subtle: #5f5f5f;
+  --color-brand-light: #c2410c;
+  --color-brand-text: #c2410c;
+  --color-brand-tint: #fff1e8;
+  color: var(--color-ice);
+}
+/* Volta ao escuro dentro de uma seção clara (ex.: mockups de painel). */
+.tema-escuro {
+  --color-ink: #060e1f;
+  --color-ink-0: #040b16;
+  --color-ink-2: #0b172a;
+  --color-ink-3: #10203a;
+  --color-ink-line: rgba(255, 255, 255, 0.08);
+  --color-hair: rgba(255, 255, 255, 0.08);
+  --color-hair-2: rgba(255, 255, 255, 0.14);
+  --color-ice: #f8fafc;
+  --color-slate: #94a3b8;
+  --color-slate-2: #64748b;
+  --color-mist: #0b172a;
+  --color-bone: #0b172a;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-body: #cbd5e1;
+  --color-subtle: #94a3b8;
+  --color-brand-light: #ff8a1f;
+  --color-brand-text: #ff8a1f;
+  --color-brand-tint: rgba(239, 108, 34, 0.14);
+  color: var(--color-ice);
 }
 
 @layer components {

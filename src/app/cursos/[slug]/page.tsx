@@ -107,7 +107,7 @@ export default async function CursoPage({ params }: Props) {
       </section>
 
       {/* Para quem é + O que vai aprender */}
-      <section className="section bg-mist">
+      <section className="section tema-claro bg-mist">
         <div className="container-ns grid gap-3 lg:grid-cols-2 lg:gap-5">
           <Reveal className="rounded-3xl border border-line bg-ink-2 p-6 lg:p-11">
             <h2 className="text-2xl font-bold lg:text-[2rem]">Para quem é</h2>
@@ -122,7 +122,7 @@ export default async function CursoPage({ params }: Props) {
 
       {/* Conteúdo programático: só aparece depois de confirmado em src/content/cursos.ts */}
       {curso.modulosConfirmados && (
-        <section className="section">
+        <section className="section tema-claro bg-ink">
           <div className="container-ns grid gap-8 lg:grid-cols-12 lg:gap-6">
             <h2 className="h-section lg:col-span-4">Conteúdo programático</h2>
             <div className="lg:col-span-7 lg:col-start-6">
@@ -133,7 +133,7 @@ export default async function CursoPage({ params }: Props) {
       )}
 
       {/* Valores e turmas */}
-      <section className={cn("pb-16 lg:pb-24", curso.modulosConfirmados ? "" : "pt-16 lg:pt-24")}>
+      <section className={cn("tema-claro bg-ink pb-16 lg:pb-24", curso.modulosConfirmados ? "" : "pt-16 lg:pt-24")}>
         <div className="container-ns">
           <Reveal className="relative overflow-hidden rounded-[28px] bg-ink p-7 text-white lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-16 lg:py-14">
             <span aria-hidden="true" className="glow absolute -top-40 -right-24 size-[420px] lg:size-[520px]" />
@@ -157,7 +157,7 @@ export default async function CursoPage({ params }: Props) {
       </section>
 
       {/* Dúvidas */}
-      <section className="pb-16 lg:pb-24">
+      <section className="tema-claro bg-ink pb-16 lg:pb-24">
         <div className="container-ns grid gap-8 lg:grid-cols-12 lg:gap-6">
           <h2 className="h-section lg:col-span-4">Dúvidas sobre o curso</h2>
           <div className="lg:col-span-7 lg:col-start-6">
@@ -167,7 +167,7 @@ export default async function CursoPage({ params }: Props) {
       </section>
 
       {/* Outros cursos */}
-      <section className="section bg-mist">
+      <section className="section tema-claro bg-mist">
         <div className="container-ns">
           <h2 className="h-section">Outros cursos</h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">

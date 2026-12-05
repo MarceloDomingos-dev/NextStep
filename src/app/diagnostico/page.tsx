@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function DiagnosticoPage() {
   return (
-    <section className="relative min-h-dvh overflow-x-clip bg-mist pt-24 pb-20 lg:pt-32 lg:pb-28">
+    <section className="tema-claro relative min-h-dvh overflow-x-clip bg-mist pt-24 pb-20 lg:pt-32 lg:pb-28">
       <div aria-hidden="true" className="glow absolute -top-40 -right-40 size-[640px]" />
       <div className="container-ns relative">
         <div className="mx-auto max-w-[720px]">

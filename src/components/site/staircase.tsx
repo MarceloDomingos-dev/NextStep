@@ -32,7 +32,7 @@ export function Staircase({
       <path
         d={d}
         fill="none"
-        stroke="#2563EB"
+        stroke="#EF6C22"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"

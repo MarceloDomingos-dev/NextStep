@@ -460,7 +460,7 @@ export function Quiz() {
                 type="checkbox"
                 aria-invalid={errors.consentimento ? true : undefined}
                 aria-describedby={errors.consentimento ? "erro-consentimento" : undefined}
-                className="mt-0.5 size-6 shrink-0 rounded-md accent-[#2563EB]"
+                className="mt-0.5 size-6 shrink-0 rounded-md accent-[#EF6C22]"
                 {...register("consentimento")}
               />
               <span>

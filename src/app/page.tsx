@@ -85,7 +85,7 @@ export default function Home() {
       </section>
 
       {/* 2. Serviço principal: tráfego */}
-      <section id="trafego" aria-labelledby="trafego-titulo" className="section border-t border-hair bg-ink">
+      <section id="trafego" aria-labelledby="trafego-titulo" className="section tema-claro bg-ink">
         <div className="container-ns">
           <Cabecalho id="trafego-titulo" rotulo={trafego.rotulo} titulo={trafego.titulo} apoio={trafego.apoio} />
 
@@ -100,8 +100,8 @@ export default function Home() {
               ))}
             </ul>
             <div className="flex flex-col gap-6 lg:col-span-5">
-              <FunilMockup />
-              <div className="panel p-6 lg:p-7">
+              <FunilMockup className="tema-escuro" />
+              <div className="rounded-[14px] border border-hair bg-ink-2 p-6 lg:p-7">
                 <h3 className="text-sm font-semibold text-ice">O que você recebe</h3>
                 <ul className="mt-4 flex flex-col gap-3">
                   {trafego.entregaveis.map((e) => (
@@ -125,14 +125,14 @@ export default function Home() {
       </section>
 
       {/* 3. Ecossistema */}
-      <section id="solucoes" aria-labelledby="solucoes-titulo" className="section border-t border-hair bg-ink-2">
+      <section id="solucoes" aria-labelledby="solucoes-titulo" className="section bg-ink">
         <div className="container-ns">
           <Cabecalho id="solucoes-titulo" rotulo={ecossistema.rotulo} titulo={ecossistema.titulo} apoio={ecossistema.apoio} />
           <ul className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-3">
             {ecossistema.itens.map((s, i) => {
               const Visual = miniVisual[s.id as keyof typeof miniVisual];
               return (
-                <Reveal as="li" key={s.id} delay={i * 0.06} className="flex flex-col rounded-[14px] border border-hair bg-ink p-6 lg:p-7">
+                <Reveal as="li" key={s.id} delay={i * 0.06} className="flex flex-col rounded-[14px] border border-hair bg-ink-2 p-6 lg:p-7">
                   <Visual />
                   <h3 className="mt-7 font-display text-xl font-semibold text-ice">{s.titulo}</h3>
                   <p className="mt-2.5 leading-relaxed text-slate">{s.texto}</p>
@@ -160,7 +160,7 @@ export default function Home() {
       </section>
 
       {/* 4. Metodologia */}
-      <section id="metodo" aria-labelledby="metodo-titulo" className="section border-t border-hair bg-ink">
+      <section id="metodo" aria-labelledby="metodo-titulo" className="section tema-claro bg-ink-2">
         <div className="container-ns">
           <Cabecalho id="metodo-titulo" rotulo={metodo.rotulo} titulo={metodo.titulo} />
           <ol className="mt-14 grid border-t border-hair sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
@@ -182,7 +182,7 @@ export default function Home() {
       </section>
 
       {/* 5. Prova social / portfólio */}
-      <section id="resultados" aria-labelledby="resultados-titulo" className="section border-t border-hair bg-ink-2">
+      <section id="resultados" aria-labelledby="resultados-titulo" className="section bg-ink">
         <div className="container-ns">
           <Cabecalho id="resultados-titulo" rotulo={resultados.rotulo} titulo={resultados.titulo} apoio={resultados.apoio} />
 
@@ -257,7 +257,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="faq-titulo" className="section border-t border-hair bg-ink">
+      <section aria-labelledby="faq-titulo" className="section tema-claro bg-ink">
         <div className="container-ns grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <p className="eyebrow">Dúvidas frequentes</p>
@@ -272,7 +272,7 @@ export default function Home() {
       </section>
 
       {/* 6. CTA final */}
-      <section id="contato" aria-labelledby="contato-titulo" className="section border-t border-hair bg-ink-0">
+      <section id="contato" aria-labelledby="contato-titulo" className="section bg-ink-0">
         <div className="container-ns grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <p className="eyebrow">Diagnóstico</p>

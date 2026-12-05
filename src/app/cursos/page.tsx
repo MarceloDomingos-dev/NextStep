@@ -33,7 +33,7 @@ export default function CursosPage() {
           </p>
         </div>
       </section>
-      <section className="section bg-bone">
+      <section className="section tema-claro bg-bone">
         <div className="container-ns">
           <Catalogo />
         </div>

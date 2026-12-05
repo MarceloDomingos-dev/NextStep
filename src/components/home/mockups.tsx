@@ -85,9 +85,9 @@ export function DashboardMockup({ className }: { className?: string }) {
               <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
             ))}
             <line x1="0" x2={W} y1={H} y2={H} stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-            <path d={`${caminho(receita, W, H, max)} L${W} ${H} L0 ${H} Z`} fill="rgba(96,165,250,0.08)" />
+            <path d={`${caminho(receita, W, H, max)} L${W} ${H} L0 ${H} Z`} fill="rgba(255,138,31,0.08)" />
             <path d={caminho(invest, W, H, max)} fill="none" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 4" />
-            <path d={caminho(receita, W, H, max)} fill="none" stroke="#60a5fa" strokeWidth="2" strokeLinejoin="round" />
+            <path d={caminho(receita, W, H, max)} fill="none" stroke="#ff8a1f" strokeWidth="2" strokeLinejoin="round" />
           </svg>
         </div>
         <div className="grid grid-cols-2 gap-px border-t border-hair bg-hair">
