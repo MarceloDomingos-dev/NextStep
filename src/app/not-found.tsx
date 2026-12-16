@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[80dvh] items-center pt-24 pb-20">
+    <section className="tema-claro flex min-h-[80dvh] items-center bg-ink pt-24 pb-20">
       <div className="container-ns">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 72 72" className="size-16">
           <path

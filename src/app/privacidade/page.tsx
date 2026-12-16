@@ -60,7 +60,7 @@ const SECOES: { titulo: string; texto: string }[] = [
 
 export default function PrivacidadePage() {
   return (
-    <section className="pt-24 pb-20 lg:pt-32 lg:pb-28">
+    <section className="tema-claro bg-ink pt-24 pb-20 lg:pt-32 lg:pb-28">
       <div className="container-ns">
         <Trilha itens={[{ label: "Política de privacidade" }]} />
         <div className="max-w-[68ch]">

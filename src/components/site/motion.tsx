@@ -1,6 +1,6 @@
 "use client";
 
-import { LazyMotion, domAnimation, m, useReducedMotion, useInView, animate } from "motion/react";
+import { LazyMotion, MotionConfig, domAnimation, m, useReducedMotion, useInView, animate } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -8,7 +8,8 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 export function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <LazyMotion features={domAnimation} strict>
-      {children}
+      {/* Com "reduzir movimento", o motion tira deslocamentos e mantém só o fade. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LazyMotion>
   );
 }
@@ -23,12 +24,9 @@ type RevealProps = {
 
 /** Entra "subindo um degrau" ao aparecer na tela, uma vez. Desligado com reduced-motion. */
 export function Reveal({ children, className, delay = 0, y = 24, as = "div" }: RevealProps) {
-  const reduce = useReducedMotion();
+  // Sem desvio para reduced-motion aqui: trocar o componente depois da hidratação
+  // deixava o elemento preso em opacity 0 (estilo do HTML estático).
   const Comp = m[as];
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
   return (
     <Comp
       className={className}
@@ -54,8 +52,6 @@ export function ClipReveal({
   direcao?: "cima" | "direita";
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
   const inicio = direcao === "cima" ? "inset(100% 0 0 0)" : "inset(0 100% 0 0)";
   return (
     <m.div
