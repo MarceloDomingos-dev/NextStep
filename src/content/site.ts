@@ -62,8 +62,8 @@ export const site = {
  */
 export const numeros = [
   { valor: 70, prefixo: "+", sufixo: "", legenda: "empresas que já ajudamos a crescer", visivel: true },
-  { valor: 100, prefixo: "+", sufixo: " mil", legenda: "vendas feitas no digital", visivel: true },
-  { valor: 1, prefixo: "+R$ ", sufixo: " mi", legenda: "em vendas geradas para clientes", visivel: true },
+  { valor: 40, prefixo: "+", sufixo: " mil", legenda: "vendas no digital", visivel: true },
+  { valor: "3,4", prefixo: "R$ ", sufixo: " milhões", legenda: "em vendas geradas para clientes", visivel: true },
 ] as const;
 
 /**
@@ -84,8 +84,8 @@ export const depoimentos: { texto: string; nome: string; cargo: string; empresa:
 export const provas = [
   {
     src: "/imagens/prova-1m-vendas",
-    largura: 900,
-    altura: 1600,
+    largura: 600,
+    altura: 780,
     alt: "Placa de R$ 1 milhão em vendas recebida pela Next Step",
     legenda: "R$ 1 milhão em vendas",
   },

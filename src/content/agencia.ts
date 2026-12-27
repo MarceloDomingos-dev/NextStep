@@ -100,3 +100,36 @@ export const ctaFinal = {
   texto:
     "Conte em uma conversa como a operação funciona hoje. Dizemos o que dá para automatizar, por onde começar e o que isso exige da sua equipe.",
 };
+
+/** Página /solucoes/: o que a Next Step resolve, em três frentes. Sem números novos. */
+export const resolve = {
+  rotulo: "O que resolvemos",
+  titulo: "O que a Next Step resolve na rotina da sua empresa.",
+  subtitulo: "Três frentes, cada uma começando pelo processo real: onde hoje há retrabalho, digitação repetida e informação espalhada.",
+  itens: [
+    {
+      id: "software",
+      selo: "Software sob medida",
+      titulo: "Pedido, estoque e serviço no mesmo sistema, sem remendo de planilha.",
+      linha: "Sistemas internos · Painéis e relatórios",
+      link: "Conversar sobre software",
+      mensagem: "Olá! Vim pelo site da Next Step e quero conversar sobre um software sob medida para a minha empresa.",
+    },
+    {
+      id: "sites",
+      selo: "Sites e páginas de conversão",
+      titulo: "Cada visita chega ao seu CRM, sem copiar e colar contato.",
+      linha: "Sites institucionais · Landing pages",
+      link: "Conversar sobre sites",
+      mensagem: "Olá! Vim pelo site da Next Step e quero um site ou uma página de conversão para a minha empresa.",
+    },
+    {
+      id: "automacao",
+      selo: "Automação empresarial",
+      titulo: "Nota, cobrança e relatório saem sem ninguém digitar duas vezes.",
+      linha: "Integrações · WhatsApp · Rotinas",
+      link: "Conversar sobre automação",
+      mensagem: "Olá! Vim pelo site da Next Step e quero mapear as tarefas manuais da minha empresa para automatizar.",
+    },
+  ],
+} as const;

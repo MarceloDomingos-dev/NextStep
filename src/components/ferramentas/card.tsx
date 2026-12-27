@@ -1,24 +1,24 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import { ferramentas, secaoFerramentas } from "@/content/ferramentas";
+import { asset } from "@/lib/asset";
 
 /** Card de uma ferramenta: fundo escuro, selo, título em duas linhas, "Você recebe" e link. */
 export function CardFerramenta({ f }: { f: (typeof ferramentas)[number] }) {
   return (
-    <article className="tema-escuro group relative isolate flex h-full flex-col overflow-hidden rounded-[14px] border border-hair-2 bg-ink-0 p-6 transition-colors hover:border-white/25 lg:p-7">
-      {/* Fundo: a mesma grade e o mesmo degradê usados nos topos das páginas. */}
-      <div aria-hidden="true" className="grid-dark absolute inset-0 -z-10" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_100%_0%,rgba(16,32,58,0.9),transparent_60%)]"
-      />
+    <article className="tema-escuro group relative isolate flex h-full flex-col overflow-hidden rounded-[14px] border border-hair-2 bg-ink-0 p-3 transition-colors hover:border-white/25">
+      {/* Imagem de fundo escura (ilustração de escritório à noite, sem pessoas e sem texto). */}
+      <div className="relative aspect-[3/2] overflow-hidden rounded-[10px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset(`/imagens/ferramenta-${f.id}.jpg`)} alt="" width={960} height={640} loading="lazy" className="size-full object-cover" />
+        <span className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#040b16]/70 px-3 py-1.5 text-xs font-semibold text-ice backdrop-blur-sm">
+          <Clock aria-hidden="true" className="size-3.5" />
+          {secaoFerramentas.selo}
+        </span>
+      </div>
 
-      <span className="inline-flex w-fit items-center gap-2 rounded-md border border-hair-2 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-body">
-        <span aria-hidden="true" className="size-1.5 bg-brand" />
-        {secaoFerramentas.selo}
-      </span>
-
-      <h3 className="mt-7 font-display text-[1.625rem] leading-[1.12] font-bold tracking-[-0.02em] text-ice">
+      <div className="flex flex-1 flex-col px-3 pt-6 pb-3 lg:px-4">
+      <h3 className="font-display text-[1.625rem] leading-[1.12] font-bold tracking-[-0.02em] text-ice">
         {f.titulo[0]}
         <br />
         {f.titulo[1]}
@@ -37,6 +37,7 @@ export function CardFerramenta({ f }: { f: (typeof ferramentas)[number] }) {
         {f.link}
         <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
       </Link>
+      </div>
     </article>
   );
 }

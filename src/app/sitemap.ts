@@ -6,7 +6,7 @@ import { ferramentas } from "@/content/ferramentas";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paginas = ["/", "/cursos/", "/marketing/", "/automacao/", "/diagnostico/", "/ferramentas/", ...ferramentas.map((f) => f.href), "/privacidade/"];
+  const paginas = ["/", "/cursos/", "/marketing/", "/automacao/", "/diagnostico/", "/solucoes/", "/ferramentas/", ...ferramentas.map((f) => f.href), "/privacidade/"];
   const hoje = new Date();
   return [
     ...paginas.map((p) => ({
