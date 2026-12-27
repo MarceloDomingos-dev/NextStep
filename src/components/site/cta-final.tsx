@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
 
 /** Bloco de fechamento das páginas internas: título à esquerda, ações à direita. */
 export function CtaFinal({
-  titulo = "Vamos olhar os números da sua empresa?",
+  titulo = "Qual processo da sua empresa ainda roda na mão?",
   mensagem,
-  rotuloWhats = "Agendar diagnóstico",
+  rotuloWhats = "Fale com a gente",
   secundario = { label: "Preencher formulário", href: "/#contato" },
 }: {
   titulo?: string;

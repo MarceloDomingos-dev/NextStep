@@ -248,3 +248,71 @@ export function MarketingMini() {
     </div>
   );
 }
+
+/* ---------------- Fluxo de automação (hero) ---------------- */
+
+export function FluxoMockup({ className }: { className?: string }) {
+  const etapas = [
+    { nome: "Pedido recebido no WhatsApp", detalhe: "Dados lidos e organizados", feito: true },
+    { nome: "Cadastro no CRM", detalhe: "Cliente criado ou atualizado", feito: true },
+    { nome: "Emissão da nota fiscal", detalhe: "Enviada ao cliente por e-mail", feito: true },
+    { nome: "Aviso ao financeiro", detalhe: "Cobrança programada", feito: true },
+    { nome: "Relatório da semana", detalhe: "Gerado toda sexta, às 18h", feito: false },
+  ];
+  return (
+    <figure className={className} aria-label="Exemplo ilustrativo de um fluxo automatizado, do pedido ao relatório">
+      <Janela titulo="Fluxo · do pedido ao relatório">
+        <ol className="relative flex flex-col gap-3 p-5 lg:p-6">
+          <span aria-hidden="true" className="absolute top-9 bottom-9 left-[2.15rem] w-px bg-hair-2 lg:left-[2.4rem]" />
+          {etapas.map((e, i) => (
+            <li key={e.nome} className="relative flex items-center gap-4">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "mono relative flex size-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold",
+                  e.feito ? "border-brand bg-brand text-white" : "border-hair-2 bg-ink-2 text-slate",
+                )}
+              >
+                {i + 1}
+              </span>
+              <div className="flex-1 rounded-lg border border-hair bg-ink px-4 py-3">
+                <p className="text-sm font-medium text-ice">{e.nome}</p>
+                <p className="mt-0.5 text-xs text-slate">{e.detalhe}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="flex items-center justify-between gap-3 border-t border-hair px-5 py-3.5 text-xs text-slate">
+          <span>Sem digitação em nenhuma etapa</span>
+          <span className="flex items-center gap-1.5 text-ok">
+            <i aria-hidden="true" className="size-1.5 rounded-full bg-ok" /> Ativo
+          </span>
+        </div>
+      </Janela>
+    </figure>
+  );
+}
+
+export function SistemaMini() {
+  const linhas = [
+    ["Pedido 0412", "Em separação"],
+    ["Pedido 0413", "Aguardando pagamento"],
+    ["Pedido 0414", "Entregue"],
+  ];
+  return (
+    <div aria-hidden="true" className="rounded-lg border border-hair bg-ink p-4">
+      <div className="flex items-center justify-between text-[0.6875rem] text-slate-2">
+        <span className="tracking-wide uppercase">Painel de pedidos</span>
+        <span>Exemplo</span>
+      </div>
+      <ul className="mt-3 flex flex-col gap-2">
+        {linhas.map(([a, b], i) => (
+          <li key={a} className="flex items-center justify-between gap-3 rounded-md border border-hair bg-ink-2 px-3 py-2 text-xs">
+            <span className="mono text-body">{a}</span>
+            <span className={i === 2 ? "text-ok" : "text-slate"}>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

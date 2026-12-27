@@ -1,75 +1,64 @@
 /**
- * Textos da home (agência). Foco: gestão de tráfego pago e performance.
- * Tom: direto, consultivo, de negócio. Nada de "revolucionário" ou "próximo nível".
+ * Textos da home. Posicionamento: fornecedora de software, sites e automação empresarial.
+ * Tom: editorial e sóbrio. Nada de "revolucionário", "incrível" ou "o futuro".
+ * Números só os oficiais (ver `numeros` em site.ts). Seções sem conteúdo real ficam ocultas.
  */
 
 export const hero = {
-  rotulo: "Gestão de tráfego pago e performance",
-  titulo: "Tráfego pago para vender todo mês, com previsibilidade.",
+  rotulo: "Software, sites e automação empresarial",
+  titulo: "Automatizamos os processos mais delicados da sua empresa.",
   subtitulo:
-    "Campanhas no Meta Ads e no Google Ads conectadas a sites de alta conversão, automação comercial e marketing estratégico. Um só time cuidando do caminho entre o anúncio e a venda.",
-  ctaPrincipal: "Agendar diagnóstico",
-  ctaSecundario: "Ver como trabalhamos",
+    "Sistemas, sites e automações que tiram o trabalho manual das operações, das vendas e do atendimento, para a sua equipe cuidar do que depende de gente.",
+  ctaPrincipal: "Fale com a gente",
+  ctaSecundario: "Ver soluções",
 };
 
-export const trafego = {
-  rotulo: "Serviço principal",
-  titulo: "Mídia paga tratada como investimento, com meta, número e dono.",
+export const problema = {
+  rotulo: "O problema",
+  titulo: "A empresa cresce, e o trabalho manual cresce junto.",
   apoio:
-    "Você sabe quanto investe e quanto volta. Planejamos, executamos e otimizamos as campanhas olhando para o que importa no caixa: custo por cliente, retorno sobre o investimento e volume de vendas.",
-  frentes: [
+    "Quando o processo mora na cabeça de uma pessoa ou numa planilha, cada pedido novo custa mais horas do que deveria.",
+  sinais: [
     {
-      titulo: "Meta Ads",
-      texto: "Campanhas no Instagram e no Facebook para gerar demanda, captar leads e vender.",
+      titulo: "Planilha como sistema",
+      texto: "Estoque, pedidos e financeiro em arquivos que só uma pessoa entende e que ninguém consegue auditar.",
     },
     {
-      titulo: "Google Ads",
-      texto: "Pesquisa, Performance Max e YouTube para aparecer quando o cliente já está procurando.",
+      titulo: "Copiar e colar",
+      texto: "O mesmo dado digitado no WhatsApp, na planilha e no sistema de notas. Cada cópia é uma chance de erro.",
     },
     {
-      titulo: "Análise de dados",
-      texto: "Pixel, conversões e UTMs configurados. Decisão com base em CPA e ROAS, não em achismo.",
+      titulo: "Gente em tarefa de máquina",
+      texto: "Conferir, lançar, cobrar e montar relatório são tarefas que deveriam rodar sozinhas e consomem a semana da equipe.",
     },
-    {
-      titulo: "Otimização de funil",
-      texto: "Anúncio, página, atendimento e fechamento revisados juntos, para o lead não se perder no caminho.",
-    },
-  ],
-  entregaveis: [
-    "Plano de mídia com metas de CPA e ROAS",
-    "Rastreamento de conversões configurado",
-    "Criativos testados em ciclos curtos",
-    "Relatório mensal em linguagem de negócio",
-    "Reunião de resultados com o gestor",
   ],
 };
 
-export const ecossistema = {
-  rotulo: "Ecossistema de soluções",
-  titulo: "O tráfego traz o cliente. O resto da operação precisa estar pronta para ele.",
-  apoio:
-    "Por isso cuidamos também do que acontece depois do clique. Cada frente pode ser contratada sozinha ou junto com a gestão de tráfego.",
+export const solucoes = {
+  rotulo: "Soluções",
+  titulo: "Três frentes, contratadas separadas ou em conjunto.",
+  apoio: "Cada projeto parte do processo real da empresa, não de um modelo pronto.",
   itens: [
     {
+      id: "software",
+      titulo: "Software sob medida",
+      texto: "Sistemas internos, painéis e portais desenhados para o jeito como a sua operação funciona.",
+      pontos: ["Gestão de pedidos, estoque e serviços", "Painéis e relatórios", "Áreas de cliente e de equipe"],
+      mensagem: "Olá! Vim pelo site da Next Step e quero conversar sobre um software sob medida para a minha empresa.",
+    },
+    {
       id: "sites",
-      titulo: "Sites e portfólios de alta conversão",
-      texto: "Design sob medida, carregamento rápido e estrutura pensada para transformar visita em contato.",
-      pontos: ["Site institucional", "Landing pages para campanhas", "Portfólio profissional"],
-      mensagem: "Olá! Vim pelo site e quero um site (ou portfólio) para a minha empresa.",
+      titulo: "Sites e páginas de conversão",
+      texto: "Sites institucionais e páginas de campanha rápidos, claros e ligados ao seu atendimento e ao seu CRM.",
+      pontos: ["Site institucional", "Landing pages", "Formulários integrados ao CRM"],
+      mensagem: "Olá! Vim pelo site da Next Step e quero um site ou uma página de conversão para a minha empresa.",
     },
     {
       id: "automacao",
-      titulo: "Automações inteligentes",
-      texto: "CRM, atendimento e processos comerciais organizados para nenhum lead ficar sem resposta.",
-      pontos: ["Atendimento no WhatsApp", "CRM e funil de vendas", "Integrações entre sistemas"],
-      mensagem: "Olá! Vim pelo site e quero automatizar o atendimento e o comercial da minha empresa.",
-    },
-    {
-      id: "marketing",
-      titulo: "Marketing estratégico",
-      texto: "Posicionamento, oferta e estrutura digital definidos antes de investir em mídia.",
-      pontos: ["Posicionamento e oferta", "Estruturação digital", "Planejamento de conteúdo"],
-      mensagem: "Olá! Vim pelo site e quero estruturar o marketing da minha empresa.",
+      titulo: "Automação empresarial",
+      texto: "Fluxos que ligam os sistemas que você já usa e executam sozinhos o que hoje é feito à mão.",
+      pontos: ["Integrações entre sistemas", "CRM e atendimento por WhatsApp", "Notas, cobranças e relatórios"],
+      mensagem: "Olá! Vim pelo site da Next Step e quero mapear as tarefas manuais da minha empresa para automatizar.",
     },
   ],
 };
@@ -78,38 +67,36 @@ export const metodo = {
   rotulo: "Como trabalhamos",
   titulo: "Quatro etapas, nessa ordem.",
   passos: [
-    { titulo: "Diagnóstico", texto: "Analisamos contas, funil, oferta e números atuais." },
-    { titulo: "Estruturação", texto: "Rastreamento, páginas, campanhas e metas definidos." },
-    { titulo: "Escala", texto: "Aumentamos o investimento no que já provou retorno." },
-    { titulo: "Otimização", texto: "Testes contínuos e ajuste semanal de CPA e ROAS." },
+    { titulo: "Diagnóstico", texto: "Conversamos com quem executa o processo e mapeamos onde o tempo e o dinheiro se perdem." },
+    { titulo: "Desenho do fluxo", texto: "Definimos o caminho de cada informação, as regras e o que muda para a equipe." },
+    { titulo: "Construção", texto: "Desenvolvemos e integramos, com entregas parciais para você validar durante o projeto." },
+    { titulo: "Acompanhamento", texto: "Treinamos a equipe, medimos o uso e ajustamos o que a rotina real pedir." },
   ],
 };
 
 export const resultados = {
   rotulo: "Resultados",
   titulo: "Medimos o trabalho em vendas.",
-  apoio: "Números acumulados com os clientes que atendemos até aqui.",
+  apoio: "Números acumulados com as empresas que atendemos até aqui.",
 };
 
-export const faqAgencia = [
-  {
-    p: "Quanto custa a gestão de tráfego?",
-    r: "Depende do número de canais, do volume de campanhas e do que mais entra no projeto. Depois do diagnóstico você recebe uma proposta fechada, com escopo e metas.",
-  },
-  {
-    p: "O investimento em anúncios está incluso?",
-    r: "Não. A verba de mídia é paga direto ao Meta e ao Google, no cartão ou boleto da sua empresa. Você mantém a propriedade das contas e dos dados.",
-  },
-  {
-    p: "Em quanto tempo vejo resultado?",
-    r: "As metas e prazos ficam no plano, definido depois do diagnóstico. O acompanhamento é semanal e você recebe um relatório mensal.",
-  },
-  {
-    p: "Vocês atendem fora de Belo Horizonte?",
-    r: "Sim. Estamos em BH e atendemos empresas de todo o Brasil, com reuniões online.",
-  },
-  {
-    p: "Como começa?",
-    r: "Chame no WhatsApp ou preencha o formulário. Marcamos uma conversa para entender o momento da empresa e, a partir dela, enviamos o diagnóstico e a proposta.",
-  },
-];
+export const sobre = {
+  rotulo: "Sobre a NextStep",
+  titulo: "Uma empresa de Belo Horizonte que constrói a parte operacional do seu negócio.",
+  paragrafos: [
+    "A NextStep nasceu em Belo Horizonte e atende empresas de todo o Brasil, com reuniões online. Desenvolvemos software, sites e automações para pequenas e médias empresas que querem vender e operar com menos esforço manual.",
+    "Trabalhamos com poucos projetos por vez, falamos direto com quem decide e entregamos em etapas, para que você veja o processo funcionando antes de o projeto terminar.",
+  ],
+  fatos: [
+    ["Sede", "Belo Horizonte, MG"],
+    ["Atendimento", "Empresas de todo o Brasil"],
+    ["Formato", "Reuniões online e acompanhamento por WhatsApp"],
+  ] as const,
+};
+
+export const ctaFinal = {
+  rotulo: "Contato",
+  titulo: "Qual processo da sua empresa ainda roda na mão?",
+  texto:
+    "Conte em uma conversa como a operação funciona hoje. Dizemos o que dá para automatizar, por onde começar e o que isso exige da sua equipe.",
+};

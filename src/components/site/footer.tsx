@@ -4,16 +4,15 @@ import { Logo } from "@/components/site/picture";
 import { WhatsAppLink } from "@/components/site/whatsapp";
 
 const servicos = [
-  ["Gestão de tráfego pago", "/#trafego"],
-  ["Sites e portfólios", "/#solucoes"],
-  ["Automações", "/automacao/"],
-  ["Marketing estratégico", "/marketing/"],
+  ["Software sob medida", "/#solucoes"],
+  ["Sites e páginas de conversão", "/#solucoes"],
+  ["Automação empresarial", "/#solucoes"],
 ] as const;
 
 const empresa = [
   ["Como trabalhamos", "/#metodo"],
   ["Resultados", "/#resultados"],
-  ["Área de Aprendizado", "/cursos/"],
+  ["Sobre", "/#sobre"],
   ["Política de privacidade", "/privacidade/"],
 ] as const;
 
@@ -23,7 +22,7 @@ function Coluna({ titulo, itens }: { titulo: string; itens: readonly (readonly [
       <h2 className="text-xs font-semibold tracking-[0.16em] text-slate-2 uppercase">{titulo}</h2>
       <ul className="mt-4 flex flex-col gap-1">
         {itens.map(([label, href]) => (
-          <li key={href}>
+          <li key={label}>
             <Link href={href} className="inline-flex min-h-10 items-center hover:text-ice">
               {label}
             </Link>
@@ -42,7 +41,7 @@ export function Footer() {
         <div className="lg:col-span-4">
           <Logo variante="claro" className="h-9 w-auto" />
           <p className="mt-5 max-w-xs leading-relaxed">
-            Gestão de tráfego pago e performance, com sites, automação e marketing estratégico. {site.slogan}
+            Software, sites e automação empresarial. {site.slogan}
           </p>
         </div>
         <div className="lg:col-span-2 lg:col-start-6">

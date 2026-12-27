@@ -68,9 +68,9 @@ export function MobileCta() {
         <WhatsAppLink
           mensagem={site.mensagens.diagnostico}
           className={cn(buttonVariants({ variant: "brand", size: "pillMd" }), "w-full")}
-          ariaLabel="Agendar diagnóstico: abre o WhatsApp"
+          ariaLabel="Fale com a gente: abre o WhatsApp"
         >
-          Agendar diagnóstico
+          Fale com a gente
         </WhatsAppLink>
       </div>
     </div>
