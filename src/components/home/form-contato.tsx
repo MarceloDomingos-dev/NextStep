@@ -32,7 +32,7 @@ export function FormContato() {
       verba: String(f.get("verba") ?? ""),
     };
     const texto =
-      `Olá! Vim pelo site da Next Step e quero agendar um diagnóstico.\n` +
+      `Olá! Vim pelo site da Next Step e quero conversar sobre automatizar processos.\n` +
       `Nome: ${dados.nome}\nEmpresa: ${dados.empresa}\nWhatsApp: ${dados.whatsapp}\nInvestimento mensal em mídia: ${dados.verba}`;
     // Abre o WhatsApp antes do await para o navegador não bloquear a nova aba.
     window.open(whatsappLink(texto), "_blank", "noopener,noreferrer");
@@ -100,7 +100,7 @@ export function FormContato() {
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slate-2">Seus dados são usados só para este contato. Sem spam.</p>
         <button type="submit" className={cn(buttonVariants({ variant: "brand", size: "pill" }), "group w-full sm:w-auto")}>
-          Agendar diagnóstico
+          Fale com a gente
           <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
         </button>
       </div>

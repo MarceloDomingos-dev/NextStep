@@ -7,7 +7,7 @@ export const site = {
   nome: "Next Step",
   slogan: "Sua jornada começa aqui.",
   descricao:
-    "Gestão de tráfego pago e performance para empresas que querem vender com previsibilidade. Meta Ads, Google Ads, sites de alta conversão, automação comercial e marketing estratégico. Belo Horizonte, atendimento em todo o Brasil.",
+    "Software sob medida, sites e automação empresarial para tirar o trabalho manual das operações, das vendas e do atendimento. Belo Horizonte, atendimento em todo o Brasil.",
 
   /**
    * [EDITAR: domínio próprio]
@@ -52,8 +52,7 @@ export const site = {
     automacao: "Olá! Vim pelo site e quero mapear as tarefas manuais da minha empresa para automatizar.",
     sites: "Olá! Vim pelo site e quero um site (ou portfólio) novo para a minha empresa.",
     especialista: "Olá! Vim pelo site da Next Step e quero falar com um especialista sobre a minha empresa.",
-    diagnostico: "Olá! Vim pelo site da Next Step e quero agendar um diagnóstico de tráfego pago para a minha empresa.",
-    trafego: "Olá! Vim pelo site e quero entender como funciona a gestão de tráfego pago da Next Step.",
+    diagnostico: "Olá! Vim pelo site da Next Step e quero conversar sobre automatizar processos da minha empresa.",
   },
 } as const;
 
@@ -116,9 +115,10 @@ export const cases: {
 export const portfolio: { nome: string; tipo: string; url?: string; imagem: string }[] = [];
 
 export const navegacao = [
-  { label: "Tráfego pago", href: "/#trafego", secao: "trafego" },
+  { label: "Problema", href: "/#problema", secao: "problema" },
   { label: "Soluções", href: "/#solucoes", secao: "solucoes" },
-  { label: "Método", href: "/#metodo", secao: "metodo" },
+  { label: "Como trabalhamos", href: "/#metodo", secao: "metodo" },
   { label: "Resultados", href: "/#resultados", secao: "resultados" },
+  { label: "Sobre", href: "/#sobre", secao: "sobre" },
   { label: "Contato", href: "/#contato", secao: "contato" },
 ] as const;

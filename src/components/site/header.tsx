@@ -104,9 +104,9 @@ export function Header() {
           <WhatsAppLink
             mensagem={site.mensagens.diagnostico}
             className={cn(buttonVariants({ variant: "brand", size: "pillMd" }), "group hidden gap-1.5 sm:inline-flex")}
-            ariaLabel="Agendar diagnóstico: abre o WhatsApp"
+            ariaLabel="Fale com a gente: abre o WhatsApp"
           >
-            Agendar diagnóstico
+            Fale com a gente
             <ArrowUpRight
               aria-hidden="true"
               className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -143,9 +143,9 @@ export function Header() {
                 <WhatsAppLink
                   mensagem={site.mensagens.diagnostico}
                   className={cn(buttonVariants({ variant: "brand", size: "pill" }), "w-full")}
-                  ariaLabel="Agendar diagnóstico: abre o WhatsApp"
+                  ariaLabel="Fale com a gente: abre o WhatsApp"
                 >
-                  Agendar diagnóstico
+                  Fale com a gente
                 </WhatsAppLink>
                 <SheetClose
                   render={<Link href="/#contato" />}

@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { cases, numeros, portfolio, site } from "@/content/site";
-import { ecossistema, faqAgencia, hero, metodo, resultados, trafego } from "@/content/agencia";
-import { AutomacaoMini, DashboardMockup, FunilMockup, MarketingMini, SiteMini } from "@/components/home/mockups";
+import { ctaFinal, hero, metodo, problema, resultados, sobre, solucoes } from "@/content/agencia";
+import { AutomacaoMini, FluxoMockup, SiteMini, SistemaMini } from "@/components/home/mockups";
 import { FormContato } from "@/components/home/form-contato";
 import { Provas } from "@/components/home/provas";
-import { FaqList } from "@/components/site/faq-list";
 import { Counter, Reveal } from "@/components/site/motion";
 import { WhatsAppLink } from "@/components/site/whatsapp";
-import { JsonLd, faqLd } from "@/components/site/json-ld";
 import { buttonVariants } from "@/components/ui/button";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
@@ -28,7 +26,7 @@ function Cabecalho({ rotulo, titulo, apoio, id, className }: { rotulo: string; t
   );
 }
 
-const miniVisual = { sites: SiteMini, automacao: AutomacaoMini, marketing: MarketingMini } as const;
+const miniVisual = { software: SistemaMini, sites: SiteMini, automacao: AutomacaoMini } as const;
 
 export default function Home() {
   const visiveis = numeros.filter((n) => n.visivel);
@@ -36,10 +34,10 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero */}
-      <section id="inicio" aria-labelledby="hero-titulo" className="relative overflow-hidden bg-ink-0 pt-28 pb-16 lg:pt-40 lg:pb-24">
+      <section id="inicio" aria-labelledby="hero-titulo" className="relative overflow-hidden bg-ink-0 pt-28 pb-20 lg:pt-40 lg:pb-28">
         <div aria-hidden="true" className="grid-dark absolute inset-0" />
-        <div className="container-ns relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-6">
+        <div className="container-ns relative grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-6">
             <p className="eyebrow anim-fade-up">{hero.rotulo}</p>
             <h1
               id="hero-titulo"
@@ -53,83 +51,45 @@ export default function Home() {
               <WhatsAppLink
                 mensagem={site.mensagens.diagnostico}
                 className={cn(buttonVariants({ variant: "brand", size: "pill" }), "group")}
-                ariaLabel="Agendar diagnóstico: abre o WhatsApp"
+                ariaLabel="Fale com a gente: abre o WhatsApp"
               >
                 {hero.ctaPrincipal}
                 <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
               </WhatsAppLink>
-              <Link href="#metodo" className={buttonVariants({ variant: "outlineLight", size: "pill" })}>
+              <Link href="#solucoes" className={buttonVariants({ variant: "outlineLight", size: "pill" })}>
                 {hero.ctaSecundario}
               </Link>
             </div>
           </div>
-          <div className="anim-fade-up [animation-delay:200ms] lg:col-span-6">
-            <DashboardMockup />
+          <div className="anim-fade-up min-w-0 [animation-delay:200ms] lg:col-span-6">
+            <FluxoMockup />
           </div>
         </div>
 
-        {visiveis.length > 0 && (
-          <div className="container-ns relative mt-16 lg:mt-24">
-            <dl className="grid border-t border-hair sm:grid-cols-3">
-              {visiveis.map((n, i) => (
-                <div key={n.legenda} className={cn("flex flex-col-reverse gap-2 border-b border-hair py-6 sm:border-b-0 sm:py-8", i > 0 && "sm:border-l sm:pl-8")}>
-                  <dt className="text-[0.9375rem] text-slate">{n.legenda}</dt>
-                  <dd className="mono font-display text-4xl font-bold tracking-[-0.03em] text-ice lg:text-5xl">
-                    <Counter valor={n.valor} prefixo={n.prefixo} sufixo={n.sufixo} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
       </section>
 
-      {/* 2. Serviço principal: tráfego */}
-      <section id="trafego" aria-labelledby="trafego-titulo" className="section tema-claro bg-ink">
+      {/* 2. Problema */}
+      <section id="problema" aria-labelledby="problema-titulo" className="section tema-claro bg-ink">
         <div className="container-ns">
-          <Cabecalho id="trafego-titulo" rotulo={trafego.rotulo} titulo={trafego.titulo} apoio={trafego.apoio} />
-
-          <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-8">
-            <ul className="grid border-t border-l border-hair sm:grid-cols-2 lg:col-span-7">
-              {trafego.frentes.map((f, i) => (
-                <Reveal as="li" key={f.titulo} delay={i * 0.05} className="border-r border-b border-hair p-7 lg:p-8">
-                  <span className="mono text-xs font-medium text-slate-2">0{i + 1}</span>
-                  <h3 className="mt-6 font-display text-xl font-semibold text-ice">{f.titulo}</h3>
-                  <p className="mt-2.5 leading-relaxed text-slate">{f.texto}</p>
-                </Reveal>
-              ))}
-            </ul>
-            <div className="flex flex-col gap-6 lg:col-span-5">
-              <FunilMockup className="tema-escuro" />
-              <div className="rounded-[14px] border border-hair bg-ink-2 p-6 lg:p-7">
-                <h3 className="text-sm font-semibold text-ice">O que você recebe</h3>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {trafego.entregaveis.map((e) => (
-                    <li key={e} className="flex items-start gap-3 text-[0.9375rem] text-body">
-                      <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-brand-light" />
-                      {e}
-                    </li>
-                  ))}
-                </ul>
-                <WhatsAppLink
-                  mensagem={site.mensagens.trafego}
-                  className={cn(buttonVariants({ variant: "brand", size: "pillMd" }), "mt-6 w-full")}
-                  ariaLabel="Falar com especialista em tráfego: abre o WhatsApp"
-                >
-                  Falar com especialista
-                </WhatsAppLink>
-              </div>
-            </div>
-          </div>
+          <Cabecalho id="problema-titulo" rotulo={problema.rotulo} titulo={problema.titulo} apoio={problema.apoio} />
+          <ul className="mt-14 grid border-t border-hair md:grid-cols-3 lg:mt-20">
+            {problema.sinais.map((f, i) => (
+              <Reveal as="li" key={f.titulo} delay={i * 0.05} className={cn("border-b border-hair py-8 md:border-b-0 md:pr-8", i > 0 && "md:border-l md:pl-8")}>
+                <span className="mono text-xs font-medium text-slate-2">0{i + 1}</span>
+                <h3 className="mt-5 font-display text-xl font-semibold text-ice">{f.titulo}</h3>
+                <p className="mt-2.5 leading-relaxed text-slate">{f.texto}</p>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 3. Ecossistema */}
+      {/* 3. Soluções */}
       <section id="solucoes" aria-labelledby="solucoes-titulo" className="section bg-ink">
         <div className="container-ns">
-          <Cabecalho id="solucoes-titulo" rotulo={ecossistema.rotulo} titulo={ecossistema.titulo} apoio={ecossistema.apoio} />
+          <Cabecalho id="solucoes-titulo" rotulo={solucoes.rotulo} titulo={solucoes.titulo} apoio={solucoes.apoio} />
           <ul className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-3">
-            {ecossistema.itens.map((s, i) => {
+            {solucoes.itens.map((s, i) => {
               const Visual = miniVisual[s.id as keyof typeof miniVisual];
               return (
                 <Reveal as="li" key={s.id} delay={i * 0.06} className="flex flex-col rounded-[14px] border border-hair bg-ink-2 p-6 lg:p-7">
@@ -160,7 +120,7 @@ export default function Home() {
       </section>
 
       {/* 4. Metodologia */}
-      <section id="metodo" aria-labelledby="metodo-titulo" className="section tema-claro bg-ink-2">
+      <section id="metodo" aria-labelledby="metodo-titulo" className="section tema-claro bg-ink">
         <div className="container-ns">
           <Cabecalho id="metodo-titulo" rotulo={metodo.rotulo} titulo={metodo.titulo} />
           <ol className="mt-14 grid border-t border-hair sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
@@ -256,32 +216,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section aria-labelledby="faq-titulo" className="section tema-claro bg-ink">
-        <div className="container-ns grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <p className="eyebrow">Dúvidas frequentes</p>
-            <h2 id="faq-titulo" className="h-section mt-5 text-ice">
-              Antes de conversar
+      {/* 6. Sobre */}
+      <section id="sobre" aria-labelledby="sobre-titulo" className="section tema-claro bg-ink">
+        <div className="container-ns grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-6">
+            <p className="eyebrow">{sobre.rotulo}</p>
+            <h2 id="sobre-titulo" className="h-section mt-5 text-ice">
+              {sobre.titulo}
             </h2>
           </div>
-          <div className="lg:col-span-7 lg:col-start-6">
-            <FaqList itens={faqAgencia} escuro />
+          <div className="lg:col-span-5 lg:col-start-8">
+            {sobre.paragrafos.map((t) => (
+              <p key={t} className="mb-5 text-lg leading-relaxed text-slate">
+                {t}
+              </p>
+            ))}
+            <dl className="mt-8 border-t border-hair">
+              {sobre.fatos.map(([k, v]) => (
+                <div key={k} className="flex flex-col gap-1 border-b border-hair py-4 sm:flex-row sm:justify-between">
+                  <dt className="text-sm text-slate-2">{k}</dt>
+                  <dd className="font-semibold text-ice">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 font-serif text-2xl text-ice italic">{site.slogan}</p>
           </div>
         </div>
       </section>
 
-      {/* 6. CTA final */}
+      {/* 7. CTA final */}
       <section id="contato" aria-labelledby="contato-titulo" className="section bg-ink-0">
         <div className="container-ns grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <p className="eyebrow">Diagnóstico</p>
+            <p className="eyebrow">{ctaFinal.rotulo}</p>
             <h2 id="contato-titulo" className="h-section mt-5 text-ice">
-              Vamos olhar os números da sua empresa.
+              {ctaFinal.titulo}
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-slate">
-              Em uma conversa, entendemos onde está o investimento hoje, o que trava as vendas e qual é o próximo passo. Sem compromisso.
-            </p>
+            <p className="mt-6 text-lg leading-relaxed text-slate">{ctaFinal.texto}</p>
             <ul className="mt-8 flex flex-col gap-4 border-t border-hair pt-8 text-[0.9375rem]">
               <li>
                 <span className="block text-sm text-slate-2">WhatsApp comercial</span>
@@ -308,7 +279,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <JsonLd data={faqLd(faqAgencia)} />
     </>
   );
 }
