@@ -11,6 +11,7 @@ const servicos = [
 
 const empresa = [
   ["Como trabalhamos", "/#metodo"],
+  ["Ferramentas gratuitas", "/ferramentas/"],
   ["Resultados", "/#resultados"],
   ["Sobre", "/#sobre"],
   ["Política de privacidade", "/privacidade/"],

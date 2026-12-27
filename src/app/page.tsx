@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { cases, numeros, portfolio, site } from "@/content/site";
+import { GradeFerramentas } from "@/components/ferramentas/card";
+import { secaoFerramentas } from "@/content/ferramentas";
 import { ctaFinal, hero, metodo, problema, resultados, sobre, solucoes } from "@/content/agencia";
 import { AutomacaoMini, FluxoMockup, SiteMini, SistemaMini } from "@/components/home/mockups";
 import { FormContato } from "@/components/home/form-contato";
@@ -244,7 +246,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. CTA final */}
+      {/* 7. Ferramentas gratuitas (diagnóstico) */}
+      <section id="ferramentas" aria-labelledby="ferramentas-titulo" className="section bg-ink">
+        <div className="container-ns">
+          <Cabecalho id="ferramentas-titulo" rotulo={secaoFerramentas.rotulo} titulo={secaoFerramentas.titulo} apoio={secaoFerramentas.apoio} />
+          <div className="mt-14 lg:mt-20">
+            <GradeFerramentas />
+          </div>
+        </div>
+      </section>
+
+      {/* 8. CTA final */}
       <section id="contato" aria-labelledby="contato-titulo" className="section bg-ink-0">
         <div className="container-ns grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
