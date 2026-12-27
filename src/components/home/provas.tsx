@@ -33,7 +33,7 @@ export function Provas() {
                   alt={p.alt}
                   width={p.largura}
                   height={p.altura}
-                  imgClassName="block h-[300px] w-full object-cover transition-transform duration-500 ease-[var(--ease-step)] group-hover:scale-[1.03] sm:h-[320px] lg:h-[380px]"
+                  imgClassName="block aspect-[600/780] h-auto w-full object-cover object-center transition-transform duration-500 ease-[var(--ease-step)] group-hover:scale-[1.03]"
                 />
               </button>
             </ClipReveal>
