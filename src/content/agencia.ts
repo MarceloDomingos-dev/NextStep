@@ -84,7 +84,7 @@ export const sobre = {
   rotulo: "Sobre a NextStep",
   titulo: "Uma empresa de Belo Horizonte que constrói a parte operacional do seu negócio.",
   paragrafos: [
-    "A NextStep nasceu em Belo Horizonte e atende empresas de todo o Brasil, com reuniões online. Desenvolvemos software, sites e automações para pequenas e médias empresas que querem vender e operar com menos esforço manual.",
+    "A NextStep nasceu em Belo Horizonte e atende empresas de todo o Brasil, com reuniões online. Desenvolvemos software, sites e automações para empresas que querem vender e operar com menos esforço manual.",
     "Trabalhamos com poucos projetos por vez, falamos direto com quem decide e entregamos em etapas, para que você veja o processo funcionando antes de o projeto terminar.",
   ],
   fatos: [
